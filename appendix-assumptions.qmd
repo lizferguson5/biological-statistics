@@ -1,0 +1,38 @@
+# Assumptions of the tests {#sec-assumptions}
+
+::: {.source-note}
+**Adapted from** Dytham (2011), “Assumptions of the tests” and “What if the assumptions are violated?”, pp. 282–284. [Open Dytham at p. 282]({{< var dytham-pdf >}}#page=300){target="_blank"}
+:::
+
+Every statistical test makes assumptions about the data. If they're violated, the P-value can be misleading, so treat the result with caution, especially when P falls between about 0.01 and 0.1. This table covers the tests in this course.
+
+| Test | Assumptions | How to check |
+|---|---|---|
+| **Chi-square** (goodness of fit, association) | Observations are counts in categories; each individual counted once (independent); expected counts not too small (none < 1, no more than 20% < 5) | Look at the expected counts |
+| **Fisher's exact test** | Counts in a 2 × 2 table; independent observations | — |
+| **One-sample t-test** | Continuous response; independent observations; roughly normal (or large n) | Histogram, Q-Q plot, Shapiro–Wilk |
+| **Paired t-test** | The *differences* are roughly normal; pairs are independent of each other | Q-Q plot or Shapiro–Wilk on the differences |
+| **Two-sample (Student's) t-test** | Continuous response; independent observations; each group roughly normal; equal variances | Histograms or Q-Q plots by group; Levene's test |
+| **Welch's t-test** | As the t-test, but variances may differ | Histograms or Q-Q plots by group |
+| **Wilcoxon signed-rank** | Paired (or one-sample) data on a scale where the size of differences is meaningful | — |
+| **Sign test** | Each pair can be scored as "bigger" or "smaller" | — |
+| **Mann–Whitney U** | Two independent groups; data can be ranked with few ties | Box plots (similar shapes make it a test of medians) |
+| **One-way ANOVA** | Continuous response; independent observations within and between groups; roughly normal within each group; equal variances | Q-Q plot of residuals; Levene's test |
+| **Kruskal–Wallis** | Three or more independent groups; data can be ranked with few ties | — |
+| **Pearson correlation** | Two continuous variables, each roughly normal; linear relationship; independent pairs | Scatterplot; histograms |
+| **Spearman / Kendall correlation** | Two variables that can be ranked; a consistently increasing or decreasing (monotonic) relationship | Scatterplot |
+| **Linear regression** | x measured without (much) error; linear relationship; y normal at each x; equal variance of y across x; independent observations | Residual plot; Q-Q plot of residuals |
+
+: Assumptions of the tests in this course. {.table-sm}
+
+## What if the assumptions are violated?
+
+In biology, transform data only if necessary: an approach that fits the data as they are keeps your results on the original biological scale. In rough order of preference:
+
+1. **Use an alternative test of the same hypothesis** with fewer assumptions, such as a non-parametric (rank-based) test or a randomization test (@sec-transform).
+2. **Use a model built for that kind of data**, such as a Poisson GLM for counts or logistic regression for yes/no data (@sec-reporting).
+3. **Transform the data** (for example, log-transform right-skewed concentrations), check the assumptions again, then run the parametric test.
+4. **Reframe the hypothesis** so that a different test can be used.
+5. **Go ahead, but treat the result with caution**, and say so in your report, especially if the violation is mild and the sample is large.
+
+Dytham lists transformation first. This reader puts alternative tests first because they avoid having to interpret results on a transformed scale. Both approaches are widely used, and either is defensible if you report what you did.

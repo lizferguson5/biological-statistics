@@ -1,0 +1,157 @@
+# When data aren't normal: transformations and non-parametric tests {#sec-transform}
+
+::: {.source-note}
+**Unit 3 · Week 9**  
+**Adapted from** Dytham (2011), Chapter 5 “Transformations,” and Chapter 7 “Wilcoxon signed ranks test,” “Mann–Whitney U,” and “Kruskal–Wallis test,” pp. 43–48, 96–99, 119–123, and 142–145. [Open Dytham at p. 43]({{< var dytham-pdf >}}#page=61){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+assumptions · transformation · back-transformation · log transformation · square-root transformation · angular (arcsine square-root) transformation · logit · rank · non-parametric test · Mann–Whitney U · Wilcoxon signed-rank · sign test · Kruskal–Wallis · Dunn's test · omnibus test · randomization test · Spearman correlation
+:::
+
+## The problem
+
+Parametric tests such as t-tests, ANOVA, Pearson correlation, and regression assume (among other things) that data are roughly **normally distributed** and that groups have roughly **equal variances**. Plenty of biological data break these rules:
+
+* **Counts** (colonies per plate, parasites per host) are often right-skewed with many small values.
+* **Concentrations and sizes** (hormone levels, tumor volumes, viral loads) tend to be right-skewed, with variance that grows with the mean.
+* **Percentages and proportions** (percent cover, germination rate) are trapped between 0 and 100%.
+
+First, **check** the assumptions: graph the data (histograms, box plots, Q-Q plots), and use formal tests such as Shapiro–Wilk for normality and Levene's test for equal variances. The assumptions of every test in this course are listed in @sec-assumptions. When the assumptions clearly fail, you have three broad options:
+
+```{mermaid}
+%%| fig-cap: "Options when your data break the assumptions of a parametric test."
+flowchart LR
+    A["Data break<br/>assumptions"] --> B["Use a non-parametric<br/>(rank-based) test"]
+    A --> C["Use a model built for that<br/>kind of data<br/>(beyond this course)"]
+    A --> D["Transform the data,<br/>then use the parametric test"]
+```
+
+::: {.callout-tip}
+## Key idea
+In this course, **transform only if necessary.** A non-parametric test, or a model designed for your type of data, keeps your results on the original biological scale and is usually the better first choice. Transformations are a useful alternative, especially when you need a test (like a two-factor design) that has no simple non-parametric version.
+:::
+
+## Non-parametric tests: working with ranks
+
+Non-parametric tests make few assumptions about the shape of the distribution. Most work by replacing each value with its **rank**, its position when all values are sorted from smallest to largest.
+
+![Ranking pooled data from two groups of culture wells. The one extreme value (41.0) would dominate a mean-based test, but after ranking it is simply the 10th value. Ranks make tests resistant to outliers and skew.](images/ranking.png){#fig-ranks}
+
+That is exactly why rank tests are useful: a reading that went off the scale, or one wildly extreme individual, can't drag the result around. The cost is a little less **power**, so a rank test is slightly less likely to detect a real effect when the parametric assumptions actually hold. On the plus side, rank tests are less likely to give a false positive when the assumptions don't hold.
+
+Most parametric tests have a non-parametric partner:
+
+| Question | Parametric test | Non-parametric alternative |
+|---|---|---|
+| Two paired samples (before/after on the same individuals) | Paired t-test | **Wilcoxon signed-rank test** |
+| Two independent groups | Two-sample t-test | **Mann–Whitney U test** |
+| Three or more independent groups | One-way ANOVA | **Kruskal–Wallis test** |
+| Association between two variables | Pearson correlation | **Spearman** (or Kendall) **rank correlation** |
+
+: Parametric tests and their rank-based alternatives. {.table-sm}
+
+::: {.callout-warning}
+## Common mistake
+The **Wilcoxon signed-rank** test (paired data) and the **Mann–Whitney U** test (two independent groups; sometimes called the *Wilcoxon rank-sum* test) are different tests. Check whether your samples are paired before choosing.
+:::
+
+### Kruskal–Wallis: the rank-based one-way ANOVA
+
+The **Kruskal–Wallis test** compares three or more independent groups. Its null hypothesis is that all groups come from populations with the **same median**. It doesn't assume normality or equal variances. It can be used for two groups, but the Mann–Whitney U test is more powerful in that case.
+
+::: {.callout-note}
+## Biology in action
+Using the grain-size data for three cereal cultivars from @sec-anova, a Kruskal–Wallis test gives H = 8.66, df = 2, P = 0.013. Like the ANOVA, it finds a significant difference among cultivars. It is a little less decisive than the ANOVA (P = 0.0014), which reflects its slightly lower power when the data are reasonably normal.
+:::
+
+#### After Kruskal–Wallis: Dunn's test
+
+Like ANOVA, Kruskal–Wallis is an **omnibus** test: it tells you that *some* groups differ, not which ones. If it's significant, follow it with **Dunn's test**, which compares the mean ranks of each pair of groups and adjusts the P-values for multiple comparisons (for example, with a Bonferroni correction). For the grain data, Dunn's test (Bonferroni-adjusted) shows Premier differs from both Super and Dupa (P = 0.033 for each), while Super and Dupa don't differ (P = 1.0), matching the Tukey results in @sec-anova.
+
+### Worked examples: rank tests for two groups
+
+::: {.callout-note}
+## Biology in action: Wilcoxon signed-rank (paired)
+River flow (L/s) was measured at seven stations on two days (@fig-paired). The **Wilcoxon signed-rank test** ranks the sizes of the within-station differences and checks whether positive and negative differences balance out. Dytham notes that it needs at least six pairs.
+
+Result: **P = 0.031**. Flow was significantly lower on day 2. (The paired t-test agrees: P = 0.040.)
+:::
+
+::: {.callout-note}
+## Biology in action: Mann–Whitney U (independent)
+For the Premier vs. Super grain data (@sec-ttest), the **Mann–Whitney U test** ranks all ten grains together, then asks whether one cultivar's grains sit consistently higher in the ranking. Only one Premier grain outranks a Super grain, so U = 1, **P = 0.02**. Super grains are significantly heavier. Mann–Whitney is ideal when a measurement went off the scale or an extreme value makes a t-test unwise.
+:::
+
+::: {.callout-note}
+## Biology in action: the sign test (paired or one-sample)
+The **sign test** is the simplest rank-free test of all. It ignores the sizes of the differences and only counts how many are positive and how many are negative. If H₀ is true, each difference is equally likely to be + or −, like a coin toss, so the count follows a binomial distribution with p = 0.5 (@sec-distributions).
+
+For the river-flow data, 6 of 7 stations had lower flow on day 2. The probability of a split at least that lopsided by chance is **P = 0.125**, so the sign test is *not* significant, while the Wilcoxon test on the same data was (P = 0.031). The sign test throws away information about the size of each difference, so it has less power. Use it when the data can only be scored as "bigger or smaller" (for example, "plant A looks healthier than plant B"). Both the sign test and Wilcoxon can also compare **one sample with a reference value** (testing the differences xᵢ − μ₀), the non-parametric alternatives to the one-sample t-test.
+:::
+
+### Randomization (permutation) tests
+
+A **randomization test** builds its own null distribution by shuffling. If the group labels don't matter (H₀), then randomly reassigning the labels shouldn't change the difference between groups much. Shuffle the labels thousands of times, record the difference each time, and see where your real difference falls. The P-value is the proportion of shuffles that produce a difference at least as extreme as the one you observed. Randomization tests make no assumption about normality and work with any test statistic.
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Interactive app: Randomization Test Lab
+Shuffle group labels on real pseudoscorpion data to build a null distribution and a p-value, with no normality assumption needed.
+
+[Open Randomization Test Lab ↗](https://lizferguson5.github.io/randomization-tests/){.btn .btn-sm .btn-outline-primary target="_blank"}
+:::
+
+## Transformations
+
+A **transformation** applies the same mathematical operation to every data point, such as taking the log of every value. Any transformation is legitimate *as long as every value is treated exactly the same way*. The aim is to make the data fit the test's assumptions: more symmetric, with more equal variances.
+
+Always check the result. Graph the transformed data and, if appropriate, test them for normality.
+
+![Bacterial colony counts are strongly right-skewed (left). After a log₁₀ transformation (right), they are roughly symmetric, the kind of shape a t-test or ANOVA expects.](images/log-transform.png){#fig-log}
+
+### Which transformation?
+
+| Data type | Common transformation | Notes |
+|---|---|---|
+| Right-skewed measurements (concentrations, body mass, gene expression, viral load) | **Log**: log₁₀(*x*) or ln(*x*) | If there are zeros, use log(*x* + 1) |
+| Counts (cells, colonies, individuals per quadrat) | **Square root**: √*x* | Gentler than a log |
+| Proportions or percentages (survival, germination, percent cover) | **Angular (arcsine square-root)** or **logit** | Convert percentages to proportions first |
+
+::: {.callout-warning}
+## Common mistake
+**Which log?** Some software uses "log" to mean base-10 and some to mean the natural log (base *e* ≈ 2.718). Either is fine statistically, but state which you used and be consistent.
+:::
+
+### Transformations for proportions
+
+Proportions are bounded at 0 and 1, and their variance is smallest near the ends and largest near 0.5. Two transformations stretch out the ends:
+
+**Angular (arcsine square-root) transformation.** Take the square root of the proportion, then the arcsine (inverse sine), giving an angle in degrees. Quick checks: 10% → about 18°, 50% → 45°, 100% → 90°. A common error is software returning *radians* instead of degrees (multiply radians by 57.3 to convert).
+
+**Logit transformation.** logit(*p*) = ln[*p* / (1 − *p*)], the natural log of the **odds**. It turns a proportion trapped between 0 and 1 into a value on an unlimited scale. A proportion of 0.5 gives 0, values below 0.5 are negative, and values above 0.5 are positive. Proportions of exactly 0 or 1 give infinite logits, so they need special handling. Logits are the basis of **logistic regression**.
+
+::: {.callout-note}
+## Biology in action
+A study of feeding behavior in grey herons (*Ardea cinerea*) counted birds in creeks versus open water at three times of day.
+
+| Time | In creek | In open water | % in creek | Proportion | Angular (°) | Logit |
+|---|---:|---:|---:|---:|---:|---:|
+| 06:00 | 22 | 25 | 46.8 | 0.47 | 43.2 | −0.13 |
+| 12:00 | 12 | 19 | 38.7 | 0.39 | 38.5 | −0.46 |
+| 18:00 | 25 | 8 | 75.8 | 0.76 | 60.5 | 1.14 |
+
+Use this table to check you are doing the calculations correctly.
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Interactive app: Transformation Lab
+Practice exponential and log transformations with a built-in calculator, then log-transform skewed C-reactive protein data and back-transform the results.
+
+[Open Transformation Lab ↗](https://lizferguson5.github.io/transformations/){.btn .btn-sm .btn-outline-primary target="_blank"}
+:::
+
+### Reporting transformed results
+
+If you analyze transformed data, report means and confidence intervals **back-transformed** to the original scale so readers can interpret them biologically. For example, the back-transformed mean of log₁₀ data is 10 raised to that mean. That value is the **geometric mean** (@sec-describe), not the arithmetic mean.

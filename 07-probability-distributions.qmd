@@ -1,0 +1,176 @@
+# Probability distributions {#sec-distributions}
+
+::: {.source-note}
+**Unit 2 · Weeks 5–6**  
+**Adapted from** Dytham (2011), Chapter 5 “Types of distribution,” “Discrete distributions,” and “Continuous distributions,” pp. 36–48, and Chapter 7 “Graphical tests for normality,” pp. 90–92. [Open Dytham at p. 36]({{< var dytham-pdf >}}#page=54){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+probability distribution · discrete · continuous · probability mass · density · Poisson · binomial · negative binomial · normal · standard normal · z-score · skewness · kurtosis · Q-Q plot · t-distribution · degrees of freedom · chi-square distribution · F-distribution · exponential · uniform
+:::
+
+A **probability distribution** lists every possible outcome of a random process and how likely each one is. Distributions are the backbone of statistics: every test compares your data with a distribution, either to check an assumption (are my data normal?) or to decide whether a result is surprising (is my test statistic out in the tail?).
+
+There are two families:
+
+* **Discrete distributions** describe counts, which can only take certain values (0, 1, 2, …). Each value has a probability, and the probabilities add to 1. These are drawn as bar charts.
+* **Continuous distributions** describe measurements, which can take any value in a range. Probability is the **area under the curve** between two values, and the total area is 1. These are drawn as smooth curves.
+
+## Discrete distributions
+
+### The Poisson distribution: random counts
+
+The **Poisson distribution** describes the number of times an event happens in a fixed unit of time or space when events happen **randomly and independently**. Examples: fish lice per fish, mutations per genome per generation, influenza cases per week, bacterial colonies per plate.
+
+It assumes:
+
+1. The average count is small compared with the maximum possible.
+2. Each event is independent of the others.
+3. Events occur at random.
+
+A neat property of the Poisson: **its mean equals its variance.** That gives a simple diagnostic for spatial patterns. Count organisms in a set of quadrats, then compare the variance and the mean:
+
+![The same number of organisms (100) arranged three ways, sampled with 25 quadrats. The variance-to-mean ratio tells you the pattern: much greater than 1 means clumped, about 1 means random, less than 1 means evenly spaced.](images/spatial-patterns.png){#fig-spatial}
+
+| Variance ÷ mean | Pattern | Biological interpretation |
+|---|---|---|
+| **> 1** | Clumped (aggregated) | Individuals attract each other, or resources are patchy (e.g., aphids on new growth) |
+| **≈ 1** | Random | Individuals ignore each other |
+| **< 1** | Uniform (ordered) | Individuals repel or compete (e.g., territorial nesting seabirds) |
+
+If counts of scale insects on leaves fit a Poisson distribution, you can infer the insects settle randomly and independently. No leaf gets "full," and insects don't seek each other out. If they don't fit, something more interesting is going on.
+
+### The binomial distribution: two possible outcomes
+
+The **binomial distribution** applies when each event has exactly two outcomes with a fixed probability. The classic example is offspring sex. If each birth has probability *p* = 0.5 of being female, then the probability of a male is *q* = 1 − *p* = 0.5.
+
+With three offspring there are eight equally likely birth orders, which group into four family types:
+
+| Females | Males | Probability | Birth orders |
+|:---:|:---:|:---:|---|
+| 3 | 0 | 1/8 = 0.125 | FFF |
+| 2 | 1 | 3/8 = 0.375 | FFM, FMF, MFF |
+| 1 | 2 | 3/8 = 0.375 | MMF, MFM, FMM |
+| 0 | 3 | 1/8 = 0.125 | MMM |
+
+::: {.callout-note}
+## Biology in action
+Researchers recorded the sex of all five fledglings in 480 song thrush (*Turdus philomelos*) broods. If each chick has an independent 50% chance of being female, the binomial predicts how many broods should have 5, 4, 3, 2, 1, or 0 females.
+
+![Observed song thrush broods compared with binomial expectations. The observed counts are a bit higher at the extremes (all-female, all-male), but a chi-square test shows the difference is not significant (χ² = 8.40, df = 5, P = 0.14).](images/thrush-binomial.png){#fig-thrush}
+
+Because the fit is good, we fail to reject the idea that chick sex in this species behaves like a coin toss. If it had *not* fit, we would look for explanations: perhaps some females bias their brood's sex ratio. @sec-chisq shows how this test works.
+:::
+
+The binomial is a great starting point for a null hypothesis of "equal chances." It also underlies Mendelian genetics: the probability of getting a certain number of recessive phenotypes in a litter is binomial.
+
+### Two more discrete distributions (briefly)
+
+* **Negative binomial:** describes **clumped** counts, with more empty and more crowded units than a Poisson with the same mean. Aggregation is so common in nature (parasites in hosts, seedlings around parent trees) that this distribution is widely used in ecology.
+* **Hypergeometric:** describes sampling *without replacement* from a small, closed population, as in destructive sampling or mark–recapture studies.
+
+## Continuous distributions
+
+### The normal distribution
+
+The **normal distribution** (also called the *Gaussian* distribution) is the most important distribution in statistics. It is symmetrical and bell-shaped, and it is completely described by two numbers:
+
+* the **mean**, μ (mu), which sets its center, and
+* the **standard deviation**, σ (sigma), which sets its spread.
+
+We estimate these from a sample, calling the estimates *x̄* (or *m*) and *s*.
+
+![In any normal distribution, about 68% of values fall within 1 standard deviation of the mean, 95% within 2 (exactly 1.96), and 99.7% within 3.](images/normal-empirical-rule.png){#fig-normal}
+
+| Range | % of observations |
+|---|---|
+| μ ± 1σ | 68.3% |
+| μ ± 1.96σ | 95% |
+| μ ± 2σ | 95.4% |
+| μ ± 2.576σ | 99% |
+| μ ± 3σ | 99.7% |
+
+Many biological measurements are approximately normal: adult height, wing length, blood pressure, enzyme activity in replicate assays. Many are not, especially counts, concentrations, and survival times, which are often right-skewed.
+
+**The standard normal distribution** rescales any normal distribution to have mean 0 and standard deviation 1, by subtracting the mean and dividing by the standard deviation. The resulting values are called **z-scores**. This lets you compare the shapes of distributions measured on completely different scales.
+
+### z-scores: standardizing a value
+
+A **z-score** says how many standard deviations a value sits above or below the mean:
+
+$$z = \frac{x - \mu}{\sigma}$$
+
+A heart rate of 88 bpm in a population with mean 70 and SD 9 has z = (88 − 70) / 9 = 2.0: two standard deviations above average, which puts it higher than about 97.7% of people (@fig-normal; Table A1 in @sec-tables). z-scores let you compare values measured on completely different scales, such as a tall tree and a heavy fish, by asking how unusual each one is *within its own population*.
+
+### Skewness and kurtosis: how far from normal?
+
+Two common ways data depart from the normal shape:
+
+**Skewness** is lopsidedness: one tail is stretched out more than the other. Skew is named for the side with the long tail.
+
+![In a symmetric distribution the mean, median, and mode coincide. In a skewed distribution the mean is pulled toward the long tail, the mode sits at the peak, and the median falls between them.](images/skewness.png){#fig-skew}
+
+The sample skewness is called *g*₁. It is 0 for a perfectly symmetric distribution, positive for a right skew, and negative for a left skew. Right skew is very common in biology: most cells have low expression of a gene, a few have very high expression.
+
+**Kurtosis** (*g*₂) describes how peaked or flat a distribution is compared with a normal one. A **leptokurtic** distribution has more values near the mean and in the tails. A **platykurtic** distribution has more values in the "shoulders." A bimodal distribution is extremely platykurtic. For a perfect normal distribution, *g*₁ = *g*₂ = 0. In practice, a graph usually tells you more than the kurtosis number.
+
+### Is my distribution normal?
+
+Real data are never *perfectly* normal. The question is whether they depart from normal **significantly**. Formal tests include **Shapiro–Wilk**, **Kolmogorov–Smirnov**, and **Anderson–Darling**. Each has H₀: "the data come from a normal distribution," so a P-value **below** 0.05 suggests the data are *not* normal. These tests have little power with small samples (Dytham suggests they are unreliable below about 50 observations), so always look at a histogram as well.
+
+### Checking normality with a picture: the Q-Q plot
+
+A **normal quantile–quantile (Q-Q) plot** compares your data with what a perfect normal distribution would look like. If the data are normal, the points fall close to a straight line. Systematic curves away from the line reveal skew or heavy tails.
+
+![Q-Q plots. Left: data from a normal distribution hug the line. Right: right-skewed data bend away at the upper end.](images/qq-plots.png){#fig-qq}
+
+### Try it: the normal curve, z-scores, and t
+
+::: {.ix data-ix="normal"}
+:::
+
+### The t-distribution
+
+When we estimate a mean from a small sample, we also have to *estimate* the standard deviation, which adds extra uncertainty. The **t-distribution** accounts for that. It looks like a normal distribution but with fatter tails, and its shape depends on the **degrees of freedom** (df), which are tied to sample size.
+
+![With very few degrees of freedom the t-distribution is flat with heavy tails. As df increases it approaches the normal distribution.](images/t-vs-normal.png){#fig-t}
+
+### The chi-square distribution
+
+The **chi-square (χ²) distribution** is continuous, right-skewed, and runs from 0 to positive infinity. It's related to variance, and it's the reference distribution for chi-square tests of counts (@sec-chisq). Sample statistics that approximate it are written *X*².
+
+### The F-distribution
+
+The **F-distribution** describes the ratio of two variances. If two samples come from populations with the same variance, the ratio of their sample variances should be close to 1, and F tells you how far from 1 it can drift by chance. It has two degrees of freedom: **df₁** for the variance on top of the ratio and **df₂** for the one on the bottom. Like χ², it is always positive and right-skewed. F is the reference distribution for ANOVA (@sec-anova), where the ratio compares between-group to within-group variation.
+
+### The exponential distribution
+
+The **exponential distribution** describes processes with a **constant rate** of change. A population invading new habitat with a constant per-capita growth rate grows exponentially. When growth stops following that curve, something has changed, perhaps competition or a predator. The reverse, **negative exponential decay**, describes things like a drug being cleared from the bloodstream at 10% per hour.
+
+### The rectangular (uniform) distribution
+
+In a **rectangular** (flat, uniform) distribution every value is equally likely. It rarely describes real biological data, but it can be a useful null hypothesis, such as "births are equally likely in every month."
+
+## Distributions at a glance
+
+| Distribution | Type | Described by | Biology example | Where you'll use it |
+|---|---|---|---|---|
+| **Binomial** | Discrete | n, p | Female chicks in a brood of 5 | Null models for two-outcome events; exact binomial test |
+| **Poisson** | Discrete | λ (mean = variance) | Parasites per fish; colonies per plate | Testing randomness of counts (@sec-chisq) |
+| **Negative binomial** | Discrete | mean, clumping | Ticks per deer (aggregated) | Clumped counts (beyond this course) |
+| **Normal** | Continuous | μ, σ | Wing length; blood pressure | Assumption of t-tests, ANOVA, regression |
+| **Standard normal (z)** | Continuous | (μ = 0, σ = 1) | Any normal variable after converting to z-scores | z-scores; z-tests |
+| **t** | Continuous | df | Standardized sample means from small samples | t-tests; confidence intervals |
+| **χ² (chi-square)** | Continuous | df | Sums of squared deviations of counts | Goodness-of-fit and contingency tests |
+| **F** | Continuous | df₁, df₂ | Ratio of two variances | ANOVA; comparing variances |
+| **Exponential** | Continuous | rate | Time between nerve impulses | Waiting times; decay |
+| **Uniform** | Continuous | a, b | Births equally likely in any month | Simple null models |
+
+: The distributions in this course. {.table-sm}
+
+### Try it: explore every distribution
+
+::: {.ix data-ix="dist-explorer"}
+:::

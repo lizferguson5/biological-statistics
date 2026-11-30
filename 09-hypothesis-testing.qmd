@@ -1,0 +1,171 @@
+# Hypothesis testing {#sec-hypothesis}
+
+::: {.source-note}
+**Unit 2 · Week 6**  
+**Adapted from** Dytham (2011), Chapter 2 “Hypothesis testing” and Chapter 4 “Hypothesis testing,” pp. 2–3 and 23–25. The research-question pattern, effect size, and power sections are new material. [Open Dytham at p. 23]({{< var dytham-pdf >}}#page=41){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+research question · hypothesis · prediction · null hypothesis (H₀) · alternative hypothesis (H₁) · P-value · α · significance · type I error · type II error · effect size · Cohen's d · power · power analysis
+:::
+
+## From research question to hypothesis to prediction
+
+Before any statistics, a study needs a clear question. Scientists move from a broad question to a testable statement in three steps:
+
+| Part | Question to ask | Key feature |
+|---|---|---|
+| **Research question** | Does X affect Y? | Identifies two variables |
+| **Hypothesis** | X affects Y *because* … | Includes a reason (a biological mechanism) |
+| **Prediction** | *If* X, *then* Y | Specific, measurable, and testable |
+
+: The research question → hypothesis → prediction pattern. {.table-sm}
+
+::: {.callout-note}
+## Biology in action
+**Research question:** Does regular exercise affect how quickly heart rate returns to normal after activity?
+
+**Hypothesis:** People who exercise regularly recover faster *because* their cardiovascular systems are more efficient at returning to a resting state.
+
+**Prediction:** *If* a person exercises at least three times per week, *then* their heart rate will return to resting level faster after a 5-minute run than someone who does not exercise regularly.
+
+**Statistical hypotheses:** H₀: mean recovery time is the same for regular exercisers and non-exercisers. H₁: mean recovery time differs between the groups.
+:::
+
+The biological hypothesis explains *why*. The statistical hypotheses (H₀ and H₁, below) are narrower: they only state what pattern the data should show. A statistical test can support the prediction, but the mechanism usually needs further experiments.
+
+## Hypothesis testing in a nutshell
+
+Science advances by testing hypotheses, and almost every statistical test is a test of a hypothesis. The twist is that the test is not run on the interesting idea. It is run on its boring opposite.
+
+* The **null hypothesis (H₀)** says *nothing is going on*: no difference, no relationship, no effect.
+* The **alternative hypothesis (H₁)** is the interesting claim you actually care about.
+
+For example, a horticulturist compares bulb weights in two daffodil cultivars:
+
+* H₀: The two cultivars have the same mean bulb weight. (More precisely: both samples come from populations with the same distribution.)
+* H₁: The two cultivars have different mean bulb weights.
+
+The test asks: *if H₀ were true, how surprising would my data be?* If the data would be very surprising, we **reject H₀** and conclude there is evidence for H₁.
+
+::: {.callout-tip}
+## Key idea
+We never test the interesting hypothesis directly. We test whether the data are consistent with "nothing is happening," and reject that idea only if the data make it hard to believe.
+:::
+
+## P-values
+
+The **P-value** is the bottom line of most tests. It is:
+
+> the probability of getting data at least as extreme as yours, **if the null hypothesis is true**.
+
+So P = 0.06 means that if there were truly no difference, you would see a result this large (or larger) about 6% of the time just by chance.
+
+In biology, the conventional cut-off is **0.05** (5%, or 1 in 20). If P is below 0.05, we reject H₀ and say the result is **statistically significant**. The smaller the P-value, the stronger the evidence: P = 0.0001 (1 in 10,000) is far more convincing than P = 0.049.
+
+::: {.callout-warning}
+## Common mistake
+A P-value is **not** the probability that the null hypothesis is true. It is the probability of your data (or something more extreme) *assuming* the null hypothesis is true. That difference sounds small but matters a lot. The sections below explain what P-values can and can't tell you.
+:::
+
+## A second example: brine shrimp
+
+Suppose a marine biologist suspects that male and female brine shrimp differ in body size.
+
+* **H₁ (alternative):** Male and female shrimp are different sizes.
+* **H₀ (null):** Male and female shrimp are *not* different sizes.
+
+She measures a sample of each sex and runs a test. The test gives a P-value: how likely data this different would be *if* the sexes were truly the same size. A small P-value leads her to reject H₀.
+
+Statistical tests never return a simple "true" or "false." They return a probability, based on a sample. That means there is always some chance of reaching the wrong conclusion.
+
+## Two ways to be wrong
+
+In reality, H₀ is either true or false. We only see a sample, so our decision can be wrong in two different ways.
+
+|                         | **We reject H₀**                    | **We do not reject H₀**             |
+|-------------------------|-------------------------------------|-------------------------------------|
+| **H₀ is actually true** | ❌ **Type I error** (false positive) | ✅ Correct                           |
+| **H₀ is actually false**| ✅ Correct                           | ❌ **Type II error** (false negative)|
+
+: Type I and type II errors. {.table-sm}
+
+* **Type I error (false positive):** The shrimp are really the same size, but the test says they differ. You "discover" something that isn't there.
+* **Type II error (false negative):** The shrimp really do differ, but the test misses it. **Small sample sizes are a common cause.**
+
+Dytham treats type I errors as the more dangerous kind in research, because a false discovery can send a whole field in the wrong direction. Which error matters more really depends on context, though:
+
+::: {.callout-note}
+## Biology in action
+**Screening for a disease:** a type II error (telling a sick patient they are healthy) may be far worse than a type I error (a false alarm that a follow-up test clears up).
+**Approving a new drug:** a type I error (concluding an ineffective drug works) can harm many people, so regulators set strict thresholds.
+:::
+
+A test that lowers the chance of type I errors (at the cost of more type II errors) is called **conservative**. One that raises the chance of type I errors is called **liberal**. When in doubt, lean conservative.
+
+## What a P-value can and can't tell you
+
+By convention, biologists use a critical value of **α = 0.05**. If P < 0.05, we reject H₀. If you choose a stricter α (say 0.01), type I errors become rarer but type II errors become more common, and vice versa. There is nothing magical about 0.05. It is simply an agreed convention.
+
+Three important cautions:
+
+1. **P < 0.05 does not *prove* H₀ is false.** It only says the data would be unusual if H₀ were true. Statistics never proves anything. It weighs evidence.
+2. **P > 0.05 does not prove H₀ is true.** It means there isn't enough evidence to reject it. That's why we say "we **fail to reject** H₀," not "we accept H₀." (A small study might simply have missed a real effect.)
+3. **Running many tests inflates false positives.** If you run 20 tests on data where nothing is happening, you should expect about one to come out "significant" by chance alone (20 × 0.05 = 1). When you run many tests in one study, the threshold for each test should be made stricter. We'll meet this again with post hoc tests in @sec-anova.
+
+::: {.callout-warning}
+## Common mistake
+Writing "P = 0.07, so there is no difference between the groups." The correct reading is: "the difference was **not significant** (P = 0.07); we did not find enough evidence of a difference." Absence of evidence is not evidence of absence.
+:::
+
+You'll often see asterisks used as shorthand for significance in tables and figures:
+
+| Symbol | Meaning |
+|---|---|
+| \* | P < 0.05 |
+| \*\* | P < 0.01 |
+| \*\*\* | P < 0.001 |
+
+If you use asterisks, explain them in the figure or table caption.
+
+## Evaluating a test: effect size and power
+
+A P-value answers only one question: is the effect bigger than chance would produce? It says nothing about **how big** the effect is, or whether your study was large enough to detect it.
+
+### Effect size
+
+An **effect size** measures the magnitude of a result on a standard scale, independent of sample size.
+
+| Effect size | Used with | Small | Medium | Large |
+|---|---|---:|---:|---:|
+| **Cohen's d** = difference in means ÷ SD | t-tests | 0.2 | 0.5 | 0.8 |
+| **r** (correlation coefficient) | Correlation | 0.1 | 0.3 | 0.5 |
+| **η² or R²** (proportion of variance explained) | ANOVA, regression | 0.01 | 0.06 | 0.14 |
+| **φ or Cramér's V** | Contingency tables | 0.1 | 0.3 | 0.5 |
+
+: Common effect sizes, with conventional benchmarks (Cohen 1988). Biological importance matters more than these labels. {.table-sm}
+
+::: {.callout-tip}
+## Key idea
+**Statistical significance is not biological importance.** With thousands of patients, a drug that lowers blood pressure by 0.5 mmHg can be "highly significant" and still clinically useless. With six penguins, a large and real effect can fail to reach P < 0.05. Always report an effect size (or a confidence interval) alongside P.
+:::
+
+### Statistical power
+
+**Power** is the probability that a test will detect an effect that really exists: power = 1 − β, where β is the type II error rate. By convention, studies aim for **at least 80% power**.
+
+Power increases when:
+
+* the **true effect is larger**,
+* there is **less variation** within groups (better measurement, more uniform subjects, a paired design),
+* the **sample size is larger**, or
+* **α is larger** (at the cost of more type I errors).
+
+A **power analysis** done *before* collecting data (step 4 of the eight steps in @sec-basics) tells you how many individuals you need. It's the best protection against the frustrating "not significant, but we only had three replicates" result.
+
+### Try it: power and sample size
+
+::: {.ix data-ix="power"}
+:::

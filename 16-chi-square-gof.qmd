@@ -1,0 +1,122 @@
+# Chi-square goodness of fit {#sec-chisq}
+
+::: {.source-note}
+**Unit 4 · Week 13**  
+**Adapted from** Dytham (2011), Chapter 7 “Chi-square test (χ²)” (goodness of fit), Chapter 5 binomial example, and the Chapter 3 key (couplets 26–28), pp. 75–86 and 37–39. [Open Dytham at p. 75]({{< var dytham-pdf >}}#page=93){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+categorical data · frequency (count) · observed (O) · expected (E) · chi-square statistic (χ², X²) · goodness of fit · test of association (independence) · degrees of freedom · expected-count rule · Fisher's exact test · G-test
+:::
+
+## When you have counts, not measurements
+
+Sometimes you can't measure a value for each individual. You can only put it in a **category**: flower color, genotype, infected or not, alive or dead, species. Your data are then **frequencies**: *how many* individuals fall in each category.
+
+Sometimes the categories are natural (species, blood group). Sometimes they're imposed on an underlying scale for convenience (disease status as "well / symptoms / severe," or tree height as "short / medium / tall"). Dytham warns that chopping a continuous measurement into categories **throws information away**. If you have the actual measurements, a test that uses them is usually better.
+
+**Chi-square (χ²) tests** compare the counts you *observed* with the counts you would *expect* if a null hypothesis were true. There are two main versions:
+
+| | **Goodness of fit** | **Test of association** |
+|---|---|---|
+| Number of categorical variables | One | Two |
+| Question | Do my counts match an expected ratio or distribution? | Are two categorical variables related? |
+| Where the expected counts come from | A theory (e.g., Mendel's 3:1) | The data's own row and column totals |
+| Example | Do F₂ phenotypes fit 9:3:3:1? | Is stream-bed type associated with flow speed? |
+
+## The chi-square statistic
+
+Both versions use the same formula:
+
+$$\chi^2 = \sum \frac{(O - E)^2}{E}$$
+
+For each category, take the difference between the observed (O) and expected (E) counts, square it, divide by the expected count, then add everything up.
+
+* If observed counts are close to expected, χ² is **small**, so there's no evidence against H₀.
+* If they're far apart, χ² is **large**, which is evidence against H₀.
+
+The value is compared with a **chi-square distribution** with the appropriate degrees of freedom to get a P-value.
+
+![Chi-square distributions for several degrees of freedom. The shaded area is the top 5% for df = 3. A calculated χ² beyond 7.81 gives P < 0.05.](images/chisq-distribution.png){#fig-chisqdist}
+
+## Goodness of fit: does the data match a theory?
+
+A **chi-square goodness-of-fit** test compares counts in categories of *one* variable with counts predicted by a hypothesis.
+
+* **Degrees of freedom** = number of categories − 1 (minus one more for each parameter you estimated from the data).
+
+::: {.callout-note}
+## Biology in action: Mendelian genetics and linkage
+In a classic early-1900s sweet pea cross, two traits were followed into the F₂ generation: flower color (purple dominant to red) and pollen shape (long dominant to round). If the two genes assort independently, Mendel's laws predict a **9:3:3:1** ratio.
+
+![Observed F₂ counts are far from the 9:3:3:1 expectation: too many parental-type plants (purple-long and red-round) and too few recombinants.](images/gof-dihybrid.png){#fig-gof}
+
+| Phenotype | Observed (O) | Expected (E) | (O − E)² / E |
+|---|---:|---:|---:|
+| Purple, long | 284 | 381 × 9/16 = 214.3 | 22.7 |
+| Purple, round | 21 | 381 × 3/16 = 71.4 | 35.6 |
+| Red, long | 21 | 381 × 3/16 = 71.4 | 35.6 |
+| Red, round | 55 | 381 × 1/16 = 23.8 | 40.8 |
+| **Total** | **381** | **381** | **χ² = 134.7** |
+
+* **H₀:** The F₂ follows a 9:3:3:1 ratio (independent assortment).
+* df = 4 − 1 = 3; χ² = 134.7; **P < 0.001**.
+
+We reject H₀ decisively. The genes do **not** assort independently. They sit close together on the same chromosome, so they are **linked**. This result was one of the first pieces of evidence for genetic linkage.
+:::
+
+::: {.callout-note}
+## Biology in action: are lice attaching to fish at random?
+A common first question in ecology is whether events happen **at random**. Random counts follow a Poisson distribution (@sec-distributions). Lice were counted on 98 char (a salmon-like fish) from a single catch:
+
+| Lice per fish | 0 | 1 | 2 | 3 | 4+ |
+|---|---:|---:|---:|---:|---:|
+| Observed fish | 37 | 32 | 16 | 9 | 4 |
+| Expected (Poisson, mean 1.14) | 31.3 | 35.7 | 20.4 | 7.8 | 2.8 |
+
+![Observed lice counts are close to what a Poisson (random) distribution with the same mean predicts.](images/lice-poisson.png){#fig-lice}
+
+* Categories of 4 or more lice were **grouped** so that no expected count is below 1.
+* **H₀:** Lice attach at random (counts follow a Poisson distribution).
+* χ² = 3.06. **df = 5 categories − 1 − 1 = 3.** One extra degree of freedom is lost because the Poisson mean was *estimated from the same data*.
+* **P = 0.38.** Not significant.
+
+We fail to reject H₀: the data are consistent with lice attaching to fish at random. If the result had been significant (for example, far more fish with 0 or with many lice than expected), that would suggest **clumping**: some fish being more vulnerable, or lice aggregating.
+:::
+
+A goodness-of-fit test can also test whether data follow other distributions. The song thrush broods in @sec-distributions were compared with a **binomial** distribution: χ² = 8.40, df = 5, P = 0.14. That one is *not* significant, so the data are consistent with each chick having a 50:50 chance of being female.
+
+::: {.callout-note}
+## Biology in action: a classroom candy test
+Candy companies publish the proportions of each color they aim to put in a bag, which makes a fun goodness-of-fit test. Count the colors in a bag (or pool the class's bags), enter the company's stated proportions as the expected ratio, and test whether your bag fits. Larger samples (pooling bags) give the test more power to detect a real departure, and pooling helps keep every expected count above 5. Use the "Candy colors" example in the widget below as a template.
+:::
+
+### Try it: goodness of fit with your own data
+
+::: {.ix data-ix="chisq-gof"}
+:::
+
+### Small samples and two categories
+
+From Dytham's key (Chapter 3):
+
+* **More than 200 observations:** a standard chi-square (or **G-test**, a closely related alternative) works well.
+* **25–200 observations with only two categories:** use a chi-square with a correction (Williams' correction if available, otherwise the more conservative Yates' continuity correction), or a G-test.
+* **Fewer than about 25 observations with two categories:** use an **exact binomial test** instead.
+
+## Rules for using chi-square tests
+
+::: {.callout-warning}
+## Common mistakes with chi-square
+1. **Using percentages or proportions instead of counts.** Chi-square must be calculated on **raw frequencies** (numbers of individuals). Percentages hide the sample size and give wrong answers.
+2. **Ignoring small expected counts.** The test becomes unreliable when expected counts are small:
+    * **No** expected count should be below **1**.
+    * **No more than 20%** of expected counts should be below **5**.
+
+    If these rules are broken, combine categories that make biological sense, or use **Fisher's exact test** (@sec-contingency).
+3. **Counting the same individual twice.** Each individual must contribute to exactly **one** cell. Observations must be independent.
+:::
+
+When each individual is classified by **two** categorical variables, you need a contingency table and a chi-square test of association. That's the subject of @sec-contingency.

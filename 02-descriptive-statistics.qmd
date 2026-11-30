@@ -1,0 +1,129 @@
+# Descriptive statistics {#sec-describe}
+
+::: {.source-note}
+**Unit 1 · Week 2**  
+**Adapted from** Dytham (2011), Chapter 6 “Descriptive and presentational techniques” (measures of location and dispersion) and Chapter 5 “Non-parametric ‘distributions’,” pp. 47–62. [Open Dytham at p. 47]({{< var dytham-pdf >}}#page=65){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+mean (arithmetic, geometric, harmonic) · median · mode · unimodal / bimodal / multimodal · rank · quartile · range · interquartile range (IQR) · variance · standard deviation (SD) · standard error (SE) · confidence interval · coefficient of variation (CV) · box plot
+:::
+
+The first thing to do with any data set is **describe** it: where are the values centered, and how spread out are they? These *descriptive statistics* summarize what you actually measured. They come before any test, and they are what readers look at first in a results section.
+
+## Statistical notation
+
+Statistics uses a few symbols over and over. Greek letters usually stand for the true **population** values (which we rarely know); Roman letters stand for the **sample** estimates we calculate. The full list is in @sec-symbols.
+
+| Quantity | Population (parameter) | Sample (statistic) |
+|---|---|---|
+| Number of observations | N | n |
+| Mean | μ ("mu") | x̄ ("x-bar") |
+| Variance | σ² ("sigma squared") | s² |
+| Standard deviation | σ | s (or SD) |
+| Proportion | p | p̂ ("p-hat") |
+| Correlation | ρ ("rho") | r |
+
+: Common symbols for parameters and statistics. {.table-sm}
+
+Other symbols you'll see: **Σ** ("sigma," capital) means "add up everything that follows"; **xᵢ** means "the i-th observation"; **√** is a square root.
+
+## Measures of location (center)
+
+### Mean
+
+The **arithmetic mean**, *x̄*, is the familiar average: add up the values and divide by how many there are. It estimates the true population mean, μ. It's the most widely used measure of location, but it is pulled toward extreme values.
+
+Two less common relatives:
+
+* **Geometric mean:** take the logs of the data, average them, then back-transform. Always smaller than the arithmetic mean. Useful for right-skewed data such as bacterial counts or antibody titers, and for growth rates.
+* **Harmonic mean:** the reciprocal of the mean of the reciprocals. Rarely needed, though it appears in population genetics (effective population size over generations).
+
+### Median
+
+The **median** is the middle value when the data are ranked. It isn't pulled around by outliers, which makes it a better summary of skewed data. Example: a few patients with extremely long hospital stays inflate the mean stay, but the median still describes a typical patient.
+
+### Mode
+
+The **mode** is the most common value. It works with any data type, even categories. It's only useful when there are lots of observations or few possible values, because precise continuous measurements rarely repeat exactly.
+
+Distributions can have more than one peak:
+
+![A single peak (unimodal), two peaks (bimodal), and several peaks (multimodal). Multiple peaks are a biological clue: perhaps two sexes, two species, or several age cohorts are mixed together in one sample.](images/modality.png){#fig-modality}
+
+In a perfectly symmetric, unimodal distribution, the mean, median, and mode are all equal (@fig-skew).
+
+### Try it: mean vs. median
+
+::: {.ix data-ix="mean-median"}
+:::
+
+## Ranks and quartiles
+
+Sometimes it is best to ignore distributions entirely. Non-parametric methods **rank** the data, ordering them from smallest to largest, and work with positions in that ordered list:
+
+* The **median** is the middle value.
+* The **lower quartile (Q1)** is the value one-quarter of the way up the list. The **upper quartile (Q3)** is three-quarters of the way up.
+* The **interquartile range (IQR)** = Q3 − Q1. It contains the middle 50% of the data.
+
+These are the building blocks of the box plot, below.
+
+### The box plot: a picture of the five-number summary
+
+A **box plot** summarizes a variable using ranks, so it makes no assumptions about the distribution. That makes it excellent for skewed data.
+
+![How to read a box plot, using counts of bird species seen from one spot in a fixed time.](images/boxplot-anatomy.png){#fig-boxplot}
+
+* The **thick line** is the **median**.
+* The **box** spans the **interquartile range** (Q1 to Q3): the middle 50% of the data.
+* The **whiskers** extend to the most extreme values that lie within 1.5 × IQR of the box.
+* Points beyond the whiskers are plotted individually as possible **outliers**. Always check them: outliers are the values most likely to be typing mistakes!
+
+Notice that the box isn't necessarily symmetric around the median. A longer upper half means right skew.
+
+## Measures of spread (dispersion)
+
+Pick a measure of spread that matches your measure of center.
+
+| Measure | What it is | Pairs with | Notes |
+|---|---|---|---|
+| **Range** | Smallest to largest value | — | Crude; depends heavily on sample size and outliers |
+| **Interquartile range (IQR)** | Q3 − Q1, the middle 50% | Median | Robust to outliers; good for skewed or discrete data |
+| **Variance (s²)** | Average squared distance from the mean | Mean | Used inside many tests; units are squared, so rarely reported on its own |
+| **Standard deviation (s, SD)** | Square root of the variance | Mean | Same units as the data; describes spread of *individuals* |
+| **Standard error (SE)** | SD ÷ √*n* | Mean | Describes uncertainty in the *mean*, not spread of individuals |
+| **95% confidence interval** | Range likely to contain the true mean | Mean | Best for comparing groups |
+| **Coefficient of variation (CV)** | 100 × SD ÷ mean (%) | Mean | Compares variability between things on different scales |
+
+::: {.callout-tip}
+## Key idea
+**SD describes the individuals. SE and CI describe the mean.** If you want to show how variable your organisms are, use SD. If you want to show how confident you are about a group's average (for example, to compare groups), use a 95% CI.
+:::
+
+Dytham warns that SE is often reported simply because it is the *smallest* of the three, which makes error bars look tidy. That isn't a good reason. Choose the measure that answers your question, and always say which one you used.
+
+**When is CV useful?** Is an elephant population or a mouse population more variable in body mass? The elephants' SD will be far larger simply because elephants are bigger. CV puts both on a percentage scale so they can be compared fairly.
+
+### Calculating a standard deviation by hand
+
+The standard deviation is built in a few logical steps: find the mean, see how far each value is from it, square those distances (so negatives don't cancel positives), average them using n − 1, and take the square root to get back to the original units:
+
+$$s = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n - 1}}$$
+
+Why **n − 1** instead of n? A sample's values sit a little closer to their *own* mean than to the true population mean, so dividing by n would underestimate the variance. Dividing by n − 1 (the **degrees of freedom**, see @sec-mechanics) corrects for that.
+
+::: {.ix data-ix="sd-steps"}
+:::
+
+### Shape: skewness and kurtosis
+
+These are introduced in more detail in @sec-distributions. Skewness is only meaningful with more than about 30 observations, and kurtosis with more than about 100. For most purposes, a histogram tells you more.
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Interactive app: Exploring Confidence Intervals
+The Toothpick Challenge companion: enter your own group's times and watch SD, SE, and the confidence interval get built step by step.
+
+[Open Exploring Confidence Intervals ↗](https://lizferguson5.github.io/exploring-confidence-intervals/){.btn .btn-sm .btn-outline-primary target="_blank"}
+:::

@@ -1,0 +1,94 @@
+# Choosing a test {#sec-choose}
+
+::: {.source-note}
+**Putting it together**  
+**Adapted from** Dytham (2011), Chapter 3 “Choosing a test: a key,” pp. 7–22. Dytham's full key covers many more tests (including multivariate methods). This version keeps the branches used in introductory biological statistics. [Open Dytham at p. 7]({{< var dytham-pdf >}}#page=25){target="_blank"}
+:::
+
+## Choosing a test is a skill, not a formula
+
+Dytham opens his key with an admission: choosing a statistical test **isn't an exact science**. There's usually more than one defensible choice, and experienced researchers rely partly on judgment. Two pieces of advice stand out:
+
+1. **Use the key *before* you collect data** (step 5 of the eight steps in @sec-basics). Your design decides which tests are possible.
+2. **Don't force your data into the one test you already know.** Learning which alternatives exist makes your future experiments more powerful.
+
+## Build your own key first
+
+Making your own decision key is one of the best ways to learn which test fits which situation, so try it before you look at anyone else's. On paper, sketch a flowchart that starts from a single question and branches until every test in this course sits at the end of a branch. As you build it, think about:
+
+* **What is the first question that splits the tests into big groups?** (Hint: what is the *goal* of the analysis?)
+* **What do you need to know about the data?** Counts or measurements? How many groups? Paired or independent?
+* **Where do the assumptions come in?** Which branches split into a parametric test and its non-parametric alternative?
+* **Which questions only matter for some branches?** (Pairing doesn't matter for three groups in this course; expected counts only matter for chi-square.)
+
+## Practice with the key-builder
+
+The key-builder below asks the questions one at a time and grows your branch of the key as you answer. In **Practice** mode it gives you a biology scenario and tells you when you take a wrong turn. In **My data** mode, use it for your own project.
+
+::: {.ix data-ix="test-chooser"}
+:::
+
+::: {.callout-warning}
+## The choice most often confused
+**Correlation or regression?** Dytham flags this as the decision students get wrong most often. Ask: *Did I set one of the variables, or is one clearly the cause and the other the effect? Do I want to predict?* If yes, use **regression**. If you are only asking whether two variables are associated, use **correlation**.
+:::
+
+## The full key (for checking your work)
+
+::: {.callout-note collapse="true"}
+## Reveal the full decision key (try building your own first!)
+
+**1. What is the goal of the analysis?**
+
+* **Describe or summarize** (no hypothesis)
+    * A measurement → mean and SD (or median and IQR if skewed); histogram or box plot (Chapters 2, 5)
+    * Categories → counts and percentages; bar chart, or pie chart if unordered (Chapter 5)
+* **Test for a difference**
+    * **Counts in categories**, compared with a theoretical ratio → **chi-square goodness of fit**; exact binomial test if the sample is small with two categories (Chapter 16)
+    * **A measurement on each individual.** How many groups?
+        * **One sample vs. a reference value:** roughly normal → **one-sample t-test** (Chapter 10); not normal, small n → **Wilcoxon signed-rank** or **sign test** (Chapter 12)
+        * **Two groups.** Paired?
+            * **Paired:** differences roughly normal → **paired t-test**; otherwise → **Wilcoxon signed-rank test** (Chapters 11, 12)
+            * **Independent:** both normal with similar variances → **Student's t-test**; normal but unequal variances → **Welch's t-test**; not normal → **Mann–Whitney U** or a **randomization test** (Chapters 11, 12)
+        * **Three or more groups:** normal with similar variances → **one-way ANOVA**, then **Tukey** post hoc if significant; otherwise → **Kruskal–Wallis**, then **Dunn's test** if significant (Chapters 12, 13)
+* **Test for a relationship**
+    * **Two categorical variables:** expected counts large enough → **chi-square test of association** + Cramér's V or φ; otherwise → **Fisher's exact test** (Chapter 17)
+    * **Two measurements on each individual:**
+        * One is the cause (often set by you) and you want to predict → **linear regression**; check the residuals (Chapter 15)
+        * Association only: both roughly normal and linear → **Pearson correlation**; otherwise → **Spearman** (or Kendall) **correlation** (Chapter 14)
+:::
+
+::: {.callout-note collapse="true"}
+## Show the quick-reference table
+
+| Your situation | Test | Non-parametric / small-sample option | Chapter |
+|---|---|---|---|
+| Summarize one variable | Mean & SD, or median & IQR; histogram, bar chart, or box plot | | 2, 5 |
+| Compare one sample with a reference value | One-sample t-test | Wilcoxon signed-rank or sign test | 10, 12 |
+| Two independent groups, measured response | Student's or Welch's t-test | Mann–Whitney U; randomization test | 11, 12 |
+| Same individuals measured twice | Paired t-test | Wilcoxon signed-rank | 11, 12 |
+| Three or more independent groups | One-way ANOVA + Tukey | Kruskal–Wallis + Dunn's | 12, 13 |
+| Two measured variables, association only | Pearson correlation | Spearman or Kendall | 14 |
+| Predict a response from a set predictor | Linear regression | (transform, or a model built for the data) | 15 |
+| Counts in one variable vs. a theory | Chi-square goodness of fit | Exact binomial test | 16 |
+| Counts in two categorical variables | Chi-square test of association | Fisher's exact test | 17 |
+
+: Tests covered in this course. {.table-sm}
+:::
+
+## Practical tips from the key
+
+* **Discrete or continuous?** Dytham uses a rough cut-off: data with fewer than about 30 different values behave as discrete, more than that as continuous. If your data sit near the boundary, either path can be justified.
+* **Displaying several groups:** use box plots side by side, or means with 95% CIs. If you make separate graphs, **force the axes to the same scale**.
+* **Scatterplots:** if you suspect a cause and effect, put the cause on the x-axis. Don't add a best-fit line unless you have done a regression.
+* **Repeated measures:** if the same individuals are measured more than twice over time (e.g., the same lake every year), use a repeated-measures design, not separate independent-groups tests.
+* **More than one factor:** two-way ANOVA handles two factors at once and can test for an **interaction**. It is more powerful than analyzing one factor at a time.
+
+## Checklist before you run any test
+
+1. Can you state **H₀ and H₁** in a sentence each?
+2. Is the response **categorical, discrete, or continuous**?
+3. Are you comparing **groups** or looking for a **relationship**?
+4. Are observations **independent**, or **paired / repeated**?
+5. Have you **graphed** the data and checked the assumptions?
+6. Do you know what you'll **report**: the test statistic, df, P, and a measure of effect size?

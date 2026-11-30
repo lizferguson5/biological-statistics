@@ -1,0 +1,74 @@
+# Probability {#sec-probability}
+
+::: {.source-note}
+**Unit 2 · Week 5**  
+**Adapted from** Dytham (2011), Chapter 5 “Statistics, variables and distributions,” pp. 32–33 and 36–39. Probability rules are new material. [Open Dytham at p. 32]({{< var dytham-pdf >}}#page=50){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+probability · relative frequency · complement · mutually exclusive · independent · conditional probability
+:::
+
+Every statistical test ends in a probability: the P-value. Before we can understand what a P-value says, we need to be comfortable with probability itself. This short chapter covers the ideas you'll use for the rest of the course; @sec-distributions then shows how probabilities are organized into *distributions*.
+
+## Probability: the language of uncertainty
+
+Every statistical test ends in a probability (a P-value), so it's worth being comfortable with what probability means.
+
+A **probability** is a number between 0 and 1 (or 0% to 100%) describing how likely an event is. 0 means impossible, 1 means certain.
+
+### Estimating probability from data
+
+In biology, we usually *estimate* probabilities from observations, as a **relative frequency**:
+
+$$p = \frac{x}{n} = \frac{\text{number of times the event happened}}{\text{number of trials}}$$
+
+If 37 of 200 seedlings die of fungal infection, the estimated probability of death is 37 / 200 = 0.185. Small samples give jumpy, unreliable estimates. Large samples settle close to the true value. This is the same idea as the sampling widget in @sec-sampling.
+
+### Three rules you'll use constantly
+
+| Rule | When to use | Formula | Biology example |
+|---|---|---|---|
+| **NOT** (complement) | Probability something does *not* happen | P(not A) = 1 − P(A) | If 0.185 of seedlings die, 0.815 survive |
+| **OR** (addition) | Either of two **mutually exclusive** events | P(A or B) = P(A) + P(B) | P(blood type A or B) = 0.40 + 0.11 = 0.51 |
+| **AND** (multiplication) | Both of two **independent** events | P(A and B) = P(A) × P(B) | P(two unrelated patients both type O) = 0.45 × 0.45 = 0.20 |
+
+: The three basic probability rules. {.table-sm}
+
+* **Mutually exclusive** means the events can't happen together. One person can't have blood type A *and* type B.
+* **Independent** means one event doesn't change the probability of the other. Two unrelated people's blood types are independent. Two siblings' blood types are *not*.
+
+::: {.callout-note}
+## Biology in action: a Punnett square is a probability table
+Two parents are both carriers (Aa) of a recessive allele. Each passes on **a** with probability 0.5, independently. The probability of an affected child (aa) is 0.5 × 0.5 = **0.25** (AND rule). The probability of a carrier child is P(Aa) + P(aA) = 0.25 + 0.25 = **0.5** (OR rule, because the two routes are mutually exclusive).
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Interactive app: Probability Basics
+Estimate probabilities from repeated trials, practice the AND / OR / NOT rules, and work through ABO blood-type inheritance.
+
+[Open Probability Basics ↗](https://lizferguson5.github.io/probability-basics/){.btn .btn-sm .btn-outline-primary target="_blank"}
+:::
+
+### Conditional probability
+
+Sometimes the probability of an event depends on something else being true. **Conditional probability**, written P(A | B), means "the probability of A, *given* B."
+
+::: {.callout-note}
+## Biology in action: probabilities from a table of counts
+A clinic tests 1,000 patients for a bacterial infection:
+
+| | Test positive | Test negative | Total |
+|---|---:|---:|---:|
+| **Infected** | 90 | 10 | 100 |
+| **Not infected** | 45 | 855 | 900 |
+| **Total** | 135 | 865 | 1,000 |
+
+* P(infected) = 100 / 1,000 = 0.10
+* P(test positive | infected) = 90 / 100 = 0.90 (the test's *sensitivity*)
+* P(infected | test positive) = 90 / 135 = 0.67
+
+Notice that the last two are **not** the same. A positive result means only a 67% chance of infection, because healthy people far outnumber sick ones. Mixing up P(A | B) with P(B | A) is one of the most common errors in interpreting medical tests. It's also why a P-value, P(data | H₀), is not the probability that H₀ is true.
+:::

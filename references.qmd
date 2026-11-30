@@ -1,0 +1,40 @@
+# References {.unnumbered}
+
+**Primary source**
+
+Dytham, C. (2011). *Choosing and Using Statistics: A Biologist's Guide* (3rd ed.). Wiley-Blackwell. ISBN 978-1-4051-9839-4. [Open the full text]({{< var dytham-pdf >}})
+
+| Chapter | Dytham source | Pages |
+|---|---|---|
+| 1. Course introduction & variable types | Ch. 1, 2; Ch. 5 (variables) | [1–6, 32–36]({{< var dytham-pdf >}}#page=19){target="_blank"} |
+| 2. Descriptive statistics | Ch. 6 (location & dispersion); Ch. 5 (ranks) | [47–62]({{< var dytham-pdf >}}#page=65){target="_blank"} |
+| 3. Measurement & sampling | Ch. 4 (sampling); Ch. 5 (measurement) | [25–28, 34–36]({{< var dytham-pdf >}}#page=43){target="_blank"} |
+| 4. Experimental design | Ch. 2; Ch. 4 (experimental design) | [4–5, 28–31]({{< var dytham-pdf >}}#page=46){target="_blank"} |
+| 5. Graphical summaries | Ch. 6 (displaying data) | [49–71]({{< var dytham-pdf >}}#page=67){target="_blank"} |
+| 6. Probability | Ch. 5 (with new material) | [32–39]({{< var dytham-pdf >}}#page=50){target="_blank"} |
+| 7. Probability distributions | Ch. 5 (distributions); Ch. 7 (normality) | [36–48, 90–92]({{< var dytham-pdf >}}#page=54){target="_blank"} |
+| 8. Sampling distributions & CIs | Ch. 5 (CLT, CIs); Ch. 6 (SE, CI) | [41, 46–47, 56]({{< var dytham-pdf >}}#page=59){target="_blank"} |
+| 9. Hypothesis testing | Ch. 2, 4 (with new material on effect size & power) | [2–3, 23–25]({{< var dytham-pdf >}}#page=41){target="_blank"} |
+| 10. How tests work & one-sample t | Ch. 5 (t-distribution); Glossary (with new material) | [46, 267–281]({{< var dytham-pdf >}}#page=64){target="_blank"} |
+| 11. Two-sample t-tests | Ch. 7 (paired and independent t-tests) | [92–111]({{< var dytham-pdf >}}#page=110){target="_blank"} |
+| 12. Transformations & nonparametrics | Ch. 5; Ch. 7 (Wilcoxon, sign test, Mann–Whitney, Kruskal–Wallis) | [43–48, 96–103, 119–123, 142–145]({{< var dytham-pdf >}}#page=61){target="_blank"} |
+| 13. One-way ANOVA | Ch. 7 (one-way ANOVA, post hoc tests) | [129–145]({{< var dytham-pdf >}}#page=147){target="_blank"} |
+| 14. Correlation | Ch. 8 (Pearson, Spearman, Kendall) | [209–219]({{< var dytham-pdf >}}#page=227){target="_blank"} |
+| 15. Linear regression | Ch. 8 (regression) | [219–226]({{< var dytham-pdf >}}#page=237){target="_blank"} |
+| 16. Chi-square goodness of fit | Ch. 7 (chi-square); Ch. 5 (binomial) | [75–86, 37–39]({{< var dytham-pdf >}}#page=93){target="_blank"} |
+| 17. Contingency tables | Ch. 8 (test of association, phi, Cramér); new material | [199–209]({{< var dytham-pdf >}}#page=217){target="_blank"} |
+| 18. Choosing a test | Ch. 3 (the key) | [7–22]({{< var dytham-pdf >}}#page=25){target="_blank"} |
+| 19. Reporting & beyond | Ch. 7–9 (advanced methods); Hints and tips | [123–175, 230–263, 285–288]({{< var dytham-pdf >}}#page=248){target="_blank"} |
+| A. Statistical tables | New (values computed with SciPy) | — |
+| B. Symbols & notation | Symbols and letters used in statistics | [264–266]({{< var dytham-pdf >}}#page=282){target="_blank"} |
+| C. Assumptions of the tests | Assumptions of the tests | [282–284]({{< var dytham-pdf >}}#page=300){target="_blank"} |
+
+**About the examples**
+
+Example data sets for daffodil bulbs, brine shrimp, power-station air quality, river flow, lice on char, song thrush broods, grey herons, bird counts, moth wing lengths, cereal grain size, Adélie penguins, drug uptake and pH, and stream surveys follow Dytham (2011); as Dytham notes in his preface, his example data are fabricated for teaching. The sweet pea F₂ counts are the classic linkage data of Bateson, Saunders, and Punnett (1905). The sea star wasting, antibiotic resistance, body temperature, blood pressure, trout, tomato, hospital-stay, heart-rate, bacterial count, enzyme kinetics, and parasite examples are illustrative data created for this text. Mendel's round/wrinkled pea counts (5474 : 1850) are from Mendel (1866). Static figures were produced with Python (matplotlib); the script is in the `scripts/` folder of the source repository. Interactive figures are plain JavaScript in `js/interactives.js`.
+
+**Other sources**
+
+* Bateson, W., Saunders, E. R., & Punnett, R. C. (1905). Experimental studies in the physiology of heredity. *Reports to the Evolution Committee of the Royal Society*, 2, 1–55. (Sweet pea linkage data.)
+* Cohen, J. (1988). *Statistical Power Analysis for the Behavioral Sciences* (2nd ed.). Lawrence Erlbaum. (Effect size benchmarks.)
+* Mendel, G. (1866). Versuche über Pflanzen-Hybriden. *Verhandlungen des naturforschenden Vereines in Brünn*, 4, 3–47. (Round/wrinkled pea counts.)

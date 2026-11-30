@@ -1,0 +1,191 @@
+# Comparing three or more groups: one-way ANOVA {#sec-anova}
+
+::: {.source-note}
+**Unit 3 · Week 10**  
+**Adapted from** Dytham (2011), Chapter 7 “One-way ANOVA,” “Post hoc testing,” and “Kruskal–Wallis test,” pp. 129–145. [Open Dytham at p. 129]({{< var dytham-pdf >}}#page=147){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+analysis of variance (ANOVA) · factor variable · factor level · response variable · within-group variation · between-group variation · sum of squares (SS) · degrees of freedom (df) · mean square (MS) · F-ratio · Levene's test · omnibus test · post hoc test · planned comparison · Tukey HSD · Fisher's LSD · Bonferroni correction · Kruskal–Wallis test
+:::
+
+## Why not just run lots of t-tests?
+
+A t-test (@sec-ttest) compares **two** groups. With three groups you could run three t-tests (A vs. B, A vs. C, B vs. C), but every extra test adds another chance of a false positive (@sec-hypothesis). With 5 groups there are 10 pairs, and with 10 groups there are 45. The chance of at least one false "significant" result climbs quickly.
+
+**One-way analysis of variance (ANOVA)** solves this by testing all the groups at once with a single question:
+
+* **H₀:** All groups have the same population mean.
+* **H₁:** At least one group mean is different.
+
+"One-way" means there is **one factor variable** (such as cultivar, drug, or habitat) with three or more **levels**. The thing you measure is the **response variable**.
+
+::: {.callout-note}
+## ANOVA across biology
+* **Agriculture:** grain size in three crop cultivars
+* **Medicine:** time to clear an infection under three antibiotics
+* **Marine ecology:** sea urchin density at reef, kelp-forest, and sand sites
+* **Cell biology:** cell proliferation at four growth-factor concentrations
+* **Physiology:** resting heart rate in sedentary, moderately active, and highly active people
+:::
+
+## Assumptions
+
+One-way ANOVA makes the same assumptions as a t-test:
+
+1. The response variable is **continuous**.
+2. Observations are **independent**. Each individual appears in the data only once.
+3. Within each group, the data are **approximately normal**.
+4. The groups have **approximately equal variances**.
+
+ANOVA is fairly robust to small departures from normality, especially with equal group sizes. Unequal variances are more of a problem. **Levene's test** checks this assumption: its H₀ is "all groups have equal variance," so a P-value **below** 0.05 is a warning sign. If the assumptions clearly fail, use the **Kruskal–Wallis test** instead (@sec-transform).
+
+## The big idea: comparing two kinds of variation
+
+Despite its name, ANOVA tests for differences in **means**. It does this by comparing two sources of **variation**.
+
+![Grain size (mg) of five plants from each of three cultivars. Left: within-group variation is how much individuals scatter around their own group's mean. Right: between-group variation is how far each group mean sits from the overall (grand) mean.](images/anova-partition.png){#fig-anova-partition}
+
+* **Within-group variation** is the natural scatter among individuals that received the same treatment. It's the "background noise."
+* **Between-group variation** is how much the group means differ from each other.
+
+If H₀ is true and the groups really have the same mean, the group means should differ only about as much as you'd expect from the background noise. If the group means are much more spread out than the noise can explain, the groups probably really differ.
+
+The **F-ratio** captures this comparison:
+
+$$F = \frac{\text{between-group variance}}{\text{within-group variance}} = \frac{MS_{\text{between}}}{MS_{\text{within}}}$$
+
+* **F ≈ 1:** the group means differ about as much as chance alone would produce. No evidence against H₀.
+* **F much larger than 1:** the group means differ more than chance would predict. Evidence against H₀.
+
+### Try it: between vs. within
+
+::: {.ix data-ix="anova"}
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Interactive app: ANOVA Explorer
+Watch total variation split into between-group and within-group pieces for an antibiotic trial, then fill in the ANOVA table yourself.
+
+[Open ANOVA Explorer ↗](https://lizferguson5.github.io/anova-explorer/){.btn .btn-sm .btn-outline-primary target="_blank"}
+:::
+
+## A worked example: grain size in three cultivars
+
+A plant breeder measured grain size (mg) in five plants from each of three cultivars.
+
+| | Premier | Super | Dupa |
+|---|---:|---:|---:|
+| | 24.5 | 26.4 | 25.5 |
+| | 23.4 | 27.0 | 25.7 |
+| | 22.1 | 25.2 | 26.8 |
+| | 25.3 | 25.8 | 27.3 |
+| | 23.4 | 27.1 | 26.0 |
+| **Mean** | **23.74** | **26.30** | **26.26** |
+| SD | 1.22 | 0.81 | 0.76 |
+
+: Grain size (mg) in three cultivars (from Dytham). {.table-sm}
+
+* **H₀:** The three cultivars have the same mean grain size.
+* **H₁:** At least one cultivar's mean grain size differs.
+
+First, check equal variances: Levene's test gives P = 0.53, so there's no evidence the variances differ. ANOVA is appropriate.
+
+### Reading the ANOVA table
+
+| Source | df | SS | MS | F | P |
+|---|---:|---:|---:|---:|---:|
+| Cultivar (between groups) | 2 | 21.5 | 10.75 | 11.88 | 0.0014 |
+| Residual (within groups) | 12 | 10.9 | 0.91 | | |
+| Total | 14 | 32.4 | | | |
+
+: ANOVA table for grain size, formatted for a report. {.table-sm}
+
+Here's what each column means:
+
+* **df (degrees of freedom).**
+    * Between groups: number of groups − 1 = 3 − 1 = **2**.
+    * Within groups: each group contributes (its size − 1), so 3 × (5 − 1) = **12**.
+    * Total: total observations − 1 = 15 − 1 = **14**.
+* **SS (sum of squares).** The total amount of variation from each source. Between + within = total (21.5 + 10.9 = 32.4).
+* **MS (mean square).** SS ÷ df. This is a variance estimate for each source.
+* **F.** MS between ÷ MS within = 10.75 ÷ 0.91 = **11.88**.
+* **P.** The probability of an F this large or larger if H₀ were true.
+
+The between-group variance is almost **12 times** the within-group variance. How unusual is that?
+
+![The F-distribution for 2 and 12 degrees of freedom shows what F-ratios look like when H₀ is true. Any F beyond 3.89 lands in the top 5%. Our F = 11.88 is far out in the tail.](images/f-distribution.png){#fig-fdist}
+
+Since P = 0.0014 < 0.05, we **reject H₀**: at least one cultivar has a different mean grain size.
+
+A useful extra number is **R²** = SS between ÷ SS total = 21.5 ÷ 32.4 = 0.66. About **66% of the variation in grain size is explained by cultivar**.
+
+A results sentence might read:
+
+> Mean grain size differed significantly among cultivars (one-way ANOVA, F₂,₁₂ = 11.88, P = 0.0014).
+
+## Which groups differ? Post hoc tests
+
+ANOVA is an **omnibus** test: it tests one overall null hypothesis ("all means are equal") for all groups at once. That gives a simple rule for when to follow up:
+
+* **ANOVA not significant** → stop. There's no evidence that any group differs, so **don't** run post hoc tests hunting for a difference.
+* **ANOVA significant** → run a **post hoc** test to find out which groups differ.
+* **Planned comparisons** are the exception: if, *before* collecting data, you planned a small number of specific comparisons (e.g., each drug vs. the placebo), you can test those directly.
+
+::: {.callout-warning}
+## Common mistake
+Stopping after a significant ANOVA. ANOVA only tells you that **at least one** pair of groups differs. It does not tell you **which** pairs. Dytham calls this one of the most common omissions he sees.
+:::
+
+A **post hoc** ("after this") test compares every pair of groups while keeping the overall false-positive rate under control. Only run one **after a significant ANOVA**. There are many options, and they usually agree:
+
+| Test | Character |
+|---|---|
+| **Tukey's HSD** (honestly significant difference) | Widely used; good default; built for all pairwise comparisons |
+| **Fisher's LSD** (least significant difference) | Least conservative; only valid after a significant ANOVA |
+| **Student–Newman–Keuls (SNK)** | Intermediate |
+| **Bonferroni** | Conservative; divides α by the number of comparisons (e.g., 0.05 ÷ 3 = 0.0167 for three pairs) |
+| **Dunn–Šidák** | Conservative; similar idea to Bonferroni, slightly less strict |
+
+: Common post hoc tests. {.table-sm}
+
+With *k* groups there are *k*(*k* − 1)/2 pairs: 3 pairs for 3 groups, 6 for 4, 10 for 5, and 45 for 10.
+
+For the grain data, Tukey's HSD gives:
+
+| Comparison | Difference in means (mg) | Adjusted P | Result |
+|---|---:|---:|---|
+| Super − Premier | 2.56 | 0.003 | Significant |
+| Dupa − Premier | 2.52 | 0.003 | Significant |
+| Super − Dupa | 0.04 | 0.998 | Not significant |
+
+: Tukey HSD comparisons for grain size. {.table-sm}
+
+So **Premier has smaller grains than both other cultivars**, while Super and Dupa don't differ from each other.
+
+### Showing post hoc results
+
+A common way to show post hoc results is to put **letters** above the bars (or box plots). Groups that share a letter are *not* significantly different.
+
+![Mean grain size (± 95% CI) by cultivar. Premier ("a") differs from Super and Dupa, which share the letter "b" and don't differ from each other.](images/anova-letters.png){#fig-letters}
+
+Letters can stack. If a fourth cultivar differed only from Premier and not from Super or Dupa, it would be labeled "b". If it was intermediate and didn't differ significantly from anything, it would get "ab".
+
+## When ANOVA's assumptions fail
+
+If the data within groups are clearly non-normal or the variances are very unequal (Levene's P < 0.05):
+
+1. **First choice:** use the **Kruskal–Wallis test**, which compares medians using ranks, followed by **Dunn's test** if it's significant (@sec-transform). For the grain data, H = 8.66, P = 0.013, the same conclusion.
+2. **Alternative:** transform the data (for example, log-transform right-skewed concentrations), check the assumptions again, then run the ANOVA.
+
+## Beyond one-way ANOVA (a preview)
+
+ANOVA extends to more complex designs that you may meet in research papers:
+
+* **Two-way ANOVA:** two factors at once (e.g., drug × sex), including whether they **interact**.
+* **Repeated-measures ANOVA:** the same individuals measured several times (e.g., blood glucose at 0, 30, 60, and 120 minutes).
+* **Nested ANOVA:** one factor sits inside another (e.g., leaves within branches within trees).
+
+The core logic, comparing between-group and within-group variation with an F-ratio, is the same in all of them.

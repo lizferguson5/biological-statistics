@@ -1,0 +1,88 @@
+# Welcome {.unnumbered}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Credit: this text is adapted from Dytham
+
+The structure, many of the examples, and the core advice in this text are adapted from:
+
+> **Dytham, C. (2011). *Choosing and Using Statistics: A Biologist's Guide* (3rd ed.). Wiley-Blackwell. ISBN 978-1-4051-9839-4.**
+
+The original text has been rewritten in plainer language, software instructions have been removed, and new explanations, figures, interactive figures, examples, and chapters have been added. Every chapter opens with a note naming the Dytham chapter and pages it draws on, with a link that opens the book at that page. All credit for the original material belongs to Calvin Dytham; any errors in the adaptation are mine.
+
+[Open the full Dytham text (PDF)]({{< var dytham-pdf >}}){.btn .btn-outline-primary target="_blank"}
+:::
+
+*Statistics for Biologists* is a companion text for **Biological Statistics** courses: introductory courses in statistics built around biological examples and experimental design. It is written for students majoring in the biological sciences, and it walks through the ideas in plain language, with plenty of pictures, interactive figures, and examples drawn from ecology, marine science, genetics, microbiology, physiology, and medicine.
+
+## What this text covers
+
+Following a typical Biological Statistics course, you will learn to:
+
+* **define and solve quantitative problems in biology**, starting with the types of biological data and how to measure and sample them;
+* **describe and display data** with measures of central tendency and dispersion, and graphs of biological data;
+* understand **basic probability and probability distributions**, especially the normal distribution;
+* **estimate population parameters** from samples, with standard errors and confidence intervals;
+* **test hypotheses** with t-tests, analysis of variance (ANOVA), and non-parametric alternatives;
+* measure relationships with **correlation and linear regression**, using clinical and biological data and experiments;
+* analyze **categorical data** with chi-square tests and contingency tables; and
+* **recognize which statistical test fits a given data set**, identify its assumptions, and report the results clearly.
+
+It is meant to be read *alongside* your course materials and the Dytham text, not instead of them. If a passage in the book felt dense, look up the same topic here. If something here feels too simplified, the book has more depth.
+
+## How this text is organized
+
+| Unit | Week | Topic | Chapter |
+|---|:---:|---|---|
+| **1 · Descriptive statistics & the basics** | 1 | Course intro; summarizing data & variable types | [1](01-intro-variable-types.qmd) |
+| | 2 | Descriptive statistics; measurement & sampling | [2](02-descriptive-statistics.qmd), [3](03-measurement-sampling.qmd) |
+| | 3 | Experimental design; graphical summaries | [4](04-experimental-design.qmd), [5](05-graphical-summaries.qmd) |
+| **2 · Hypothesis testing & t-tests** | 5 | Probability; distributions; confidence intervals | [6](06-probability.qmd), [7](07-probability-distributions.qmd), [8](08-sampling-distributions-ci.qmd) |
+| | 6 | Hypothesis testing; how tests work; one-sample t-test | [9](09-hypothesis-testing.qmd), [10](10-how-tests-work.qmd) |
+| | 7 | Two-sample t-tests | [11](11-two-sample-t-tests.qmd) |
+| **3 · Extending beyond t-tests** | 9 | Transformations & nonparametrics | [12](12-transformations-nonparametrics.qmd) |
+| | 10 | ANOVA & post hoc tests | [13](13-one-way-anova.qmd) |
+| | 11 | Correlation, regression | [14](14-correlation.qmd), [15](15-linear-regression.qmd) |
+| **4 · Categorical data analysis** | 13 | Chi-squared goodness of fit, contingency tables | [16](16-chi-square-gof.qmd), [17](17-contingency-tables.qmd) |
+| **Putting it together** | any | Choosing a test; reporting results; going further; apps | [18](18-choosing-a-test.qmd), [19](19-reporting-and-beyond.qmd), [Apps](apps.qmd) |
+| **Appendices** | any | Statistical tables; symbols; assumptions; glossary | [A](appendix-tables.qmd), [B](appendix-symbols.qmd), [C](appendix-assumptions.qmd), [D](glossary.qmd) |
+
+: Chapters by unit and course week. {.table-sm}
+
+## Interactive figures and apps
+
+Most chapters include **interactive figures**: small panels with sliders and buttons right inside the page. Use them! Change one thing at a time and predict what will happen before you look. They cover the mean vs. the median, the standard deviation step by step, sample size, every major probability distribution, the central limit theorem, confidence intervals, power, how a test statistic becomes a P-value, t-tests, ANOVA, correlation, chi-square, contingency tables, and a practice tool for building your own decision key.
+
+For bigger, guided labs, see [Interactive course apps](apps.qmd). Each chapter also links to the app that goes with it.
+
+## A few habits that will help
+
+* **Look at the pictures first.** Every figure was made to show one idea. If the figure makes sense, the paragraph around it will too.
+* **Try before you peek.** Some answers, worked calculations, and the statistical tables are hidden in panels you can click open. Have a go first.
+* **Watch for the boxes.** Throughout the text you'll see:
+
+::: {.callout-tip}
+## Key idea
+The one thing to remember from a section.
+:::
+
+::: {.callout-warning}
+## Common mistake
+Something students (and published scientists) get wrong a lot.
+:::
+
+::: {.callout-note}
+## Biology in action
+A worked example from a real or realistic biological study.
+:::
+
+* **Use the glossary and the symbols list.** Statistics has a lot of vocabulary. Key terms are defined in the [Glossary](glossary.qmd), and symbols are explained in [Symbols and notation](appendix-symbols.qmd).
+
+## A note on terminology
+
+This text calls the variable you measure the **response variable** and the grouping variable you use to split data (like sex, species, or treatment) the **factor variable**. Some books use *dependent* and *independent* variable instead. They mean the same thing.
+
+P-values and significance levels are written with a leading zero (0.05, not .05), and "not significant" is written in full.
+
+## How to cite
+
+> Ferguson, L. (2026). *Statistics for Biologists: A Companion Text for Biological Statistics Courses.* Adapted from Dytham, C. (2011), *Choosing and Using Statistics: A Biologist's Guide* (3rd ed.), Wiley-Blackwell.

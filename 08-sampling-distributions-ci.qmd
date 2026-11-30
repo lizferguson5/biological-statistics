@@ -1,0 +1,62 @@
+# Sampling distributions, standard error, and confidence intervals {#sec-ci}
+
+::: {.source-note}
+**Unit 2 · Week 5**  
+**Adapted from** Dytham (2011), Chapter 5 “Sampling distributions and the ‘central limit theorem’” and “Confidence intervals,” pp. 41 and 46–47, and Chapter 6 “Standard error” and “Confidence intervals,” p. 56. [Open Dytham at p. 41]({{< var dytham-pdf >}}#page=59){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+sampling distribution · central limit theorem · standard error (SE) · confidence interval (CI) · confidence level · margin of error
+:::
+
+You almost never know the true population mean. You estimate it from a sample, and different samples give different estimates. This chapter answers the question every study has to face: **how much should I trust my sample's estimate?**
+
+## Sampling distributions
+
+Imagine repeating your study many times, each time taking a new random sample and calculating its mean. The distribution of all those sample means is called the **sampling distribution** of the mean. You only ever see one sample, but its sampling distribution tells you how much your estimate could have varied by chance. The sampling demonstration in @sec-sampling showed this for trout: small samples gave widely scattered means, large samples gave tightly clustered ones.
+
+## The central limit theorem
+
+Here is one of the most useful facts in statistics: **the means of samples are approximately normally distributed, even when the individual values are not**, as long as the samples aren't tiny.
+
+![Parasite counts per host are strongly right-skewed (left). But if you repeatedly take samples and calculate each sample's mean, those means pile up into a bell shape, and the larger the samples, the more normal and narrow the distribution of means becomes.](images/central-limit.png){#fig-clt}
+
+This is why tests based on means (t-tests, ANOVA) are fairly robust to non-normal data when sample sizes are reasonably large. It also gives us the **standard error of the mean**:
+
+$$\text{SE} = \frac{s}{\sqrt{n}}$$
+
+The standard error is the standard deviation of the distribution of sample means (@fig-clt, right panels). It shrinks as sample size *n* grows: bigger samples give more reliable means.
+
+### Try it: watch the CLT happen
+
+::: {.ix data-ix="clt"}
+:::
+
+## Confidence intervals
+
+A **95% confidence interval (CI)** gives a range of plausible values for the true population mean. It is calculated from the sample mean, the standard error, and a multiplier from the t-distribution (about 1.96 for large samples, larger for small ones).
+
+What does "95% confidence" mean? If you repeated your study many times and calculated a 95% CI each time, about **95% of those intervals would contain the true mean**. Any single interval either contains it or doesn't. You just don't know which.
+
+![Twenty-five simulated studies, each measuring blood pressure in 12 people from a population whose true mean is 120 mmHg. Most 95% CIs (blue) capture the true mean. A few (red) miss, which is exactly what we expect about 1 time in 20.](images/ci-coverage.png){#fig-ci}
+
+Dytham prefers 95% CIs over the commonly reported "mean ± SE," because a CI can be interpreted directly while an SE needs the sample size to make sense of it.
+
+::: {.callout-warning}
+## Common mistake
+A table headed "Means and standard deviations" is sometimes reporting standard *errors*. Always check which measure of spread is being shown, and always say which one you used in your own figures and tables.
+:::
+
+### Try it: run your own studies
+
+::: {.ix data-ix="ci-sim"}
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Interactive app: Exploring Confidence Intervals
+The Toothpick Challenge companion: enter your own group's times and watch SD, SE, and the confidence interval get built step by step.
+
+[Open Exploring Confidence Intervals ↗](https://lizferguson5.github.io/exploring-confidence-intervals/){.btn .btn-sm .btn-outline-primary target="_blank"}
+:::

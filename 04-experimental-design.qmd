@@ -1,0 +1,76 @@
+# Experimental design {#sec-design}
+
+::: {.source-note}
+**Unit 1 · Week 3**  
+**Adapted from** Dytham (2011), Chapter 2 “Experiments” and Chapter 4 “Experimental design,” pp. 4–5 and 28–31. [Open Dytham at p. 28]({{< var dytham-pdf >}}#page=46){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+experiment · factor variable · treatment (factor level) · factorial design · interaction · control (procedural, temporal, experimental, statistical) · placebo · confounding · block · Latin square · stratified random assignment
+:::
+
+## What makes a study an experiment?
+
+An **experiment** happens whenever the investigator alters or controls something. To test the effect of fertilizer on plant growth, you might have control plots with no fertilizer and other plots with known amounts added.
+
+* The condition you control (fertilizer) is the **factor**. In this course we call it the **factor variable**.
+* The different settings of the factor (0, 10, and 20 g/m²) are the **treatments** or **factor levels**.
+
+What you include in the design depends on your question. If you care about one crop species, use one species across a range of soils. If you care about plants in general, use several species. If you want the *best* dose, use a range of concentrations.
+
+Designs with two or more factors at once are called **factorial** designs. For example, patients could be grouped by sex *and* by whether they received a drug. Factorial designs can reveal **interactions**, such as a drug that works in one sex but not the other, which you would never see by studying one factor at a time.
+
+## Designing a controlled experiment
+
+Sampling strategy matters most for **field surveys**. In a **controlled experiment**, where you set the treatments (such as drug doses or temperatures), the design of the experiment becomes the key. The advantage of an experiment is control: you can make sure there are enough individuals and that every treatment combination gets the same number of replicates.
+
+### Controls
+
+The purpose of a **control** is to remove the effect of everything except the factor you are studying. A control group is treated exactly like the experimental group except for the manipulation itself, so any difference can be attributed to the manipulation. Dytham's rule of thumb: **you almost always need more control than you think.** There are several kinds.
+
+**Procedural control.** Everything done to the treated group, *except the treatment itself*, is also done to this group.
+
+::: {.callout-note}
+## Biology in action
+A trial tests a supplement for a common disease. Every participant gets standard treatment. Participants are then randomly (and secretly) assigned to three groups:
+
+1. **Control:** nothing extra.
+2. **Experimental:** told about the supplement and given it.
+3. **Procedural control (placebo):** handled exactly like group 2, but given a dummy pill.
+
+Comparing groups 2 and 3 isolates the effect of the *drug*. Comparing 3 and 1 reveals the effect of the *procedure* (the placebo effect).
+:::
+
+Procedural controls matter in ecology too. If you build fences to keep deer out of forest plots, build a "sham" fence with gaps at control plots, so you can separate the effect of excluding deer from the effect of having a fence there at all.
+
+**Temporal control.** If you only have one treated and one untreated site, start monitoring *before* you apply the treatment. Any pre-existing differences between the sites can then be accounted for. For example, to study nutrient pollution (eutrophication) in two lakes over two years, monitor both lakes untouched in year 1, then add nutrients to one lake in year 2. This is often called a **before–after–control–impact** design.
+
+**Experimental control.** Hold every other influence constant. To study the effect of CO₂ on plant growth, control light, temperature, humidity, water, soil type, soil organisms, and nutrients. The trade-off is cost (growth chambers and incubators are expensive) and realism: plants in perfect isolated conditions may not behave like plants in the wild.
+
+**Statistical control.** Instead of fixing every other factor, *measure* them and account for them in the analysis. This is cheaper but takes more effort, and it only works if the design isn't **confounded**. If all your treated plots happen to be in the cold valley and all your control plots on the warm slope, no amount of statistics can separate the treatment effect from the temperature effect.
+
+::: {.callout-warning}
+## Common mistake
+**Confounding:** letting an unwanted variable line up perfectly with your treatment. If you test all control mice in the morning and all treated mice in the afternoon, you can't tell whether differences are due to the treatment or the time of day.
+:::
+
+### Standard layouts
+
+Field and greenhouse areas are rarely uniform. There may be a gradient in soil quality, light, or moisture. Smart layouts make sure that gradient doesn't get mixed up with your treatments.
+
+![Left: a Latin square places four treatments (A–D) so that each appears exactly once in every row and every column, so a gradient in either direction affects all treatments equally. Right: stratified random assignment for 30 samples and three treatments (X, Y, Z): each batch of six contains every treatment twice, in random order.](images/latin-square-batches.png){#fig-latin}
+
+* **Latin square:** Each treatment appears once in each row and each column. Many arrangements work. Placing each treatment in only one corner is a nice touch.
+* **Blocks:** If an experiment is spread across several locations (benches, fields, incubators), each location is a **block**. Every treatment should appear in every block, and the positions within blocks should vary.
+
+### Assigning samples to treatments
+
+When you have many samples to assign to treatments, there are three obvious approaches, and each has a problem:
+
+1. **All of treatment 1, then all of treatment 2, and so on.** Any change over time (you get faster, the incubator warms up) gets confounded with treatment.
+2. **Completely random.** Appealing, but can produce long runs of one treatment or uneven group sizes by chance.
+3. **Cycling in order (X, Y, Z, X, Y, Z…).** Can line up with some regular external pattern.
+
+The best approach combines the strengths of 2 and 3. **Stratified random assignment** works in batches: each batch contains every treatment an equal number of times, but the order within the batch is random (@fig-latin, right).

@@ -1,0 +1,168 @@
+# Glossary {#sec-glossary}
+
+**Accuracy**: How close a measurement is to the true value. Compare *precision*.
+
+**Alpha (α)**: The significance threshold chosen before a test, usually 0.05. If P < α, reject H₀.
+
+**Alternative hypothesis (H₁)**: The claim that there *is* a difference, effect, or relationship.
+
+**ANOVA (analysis of variance)**: A test comparing the means of three or more groups by comparing between-group and within-group variation.
+
+**Bar chart**: A graph of counts for discrete or categorical data, with gaps between the bars.
+
+**Binomial distribution**: The distribution of the number of "successes" when each event has two possible outcomes with a fixed probability.
+
+**Block**: A group of experimental units sharing similar conditions (a bench, a field, an incubator). Every treatment should appear in every block.
+
+**Box plot (box-and-whisker plot)**: A graph showing the median, interquartile range, and range of a variable, with outliers plotted individually.
+
+**Categorical variable**: A variable recorded as unordered categories (species, blood group, infected/not). Also called *nominal* or *attribute*.
+
+**Central limit theorem**: The principle that sample means are approximately normally distributed, even when individual values are not, as long as samples are reasonably large.
+
+**Chi-square (χ²) test**: A test comparing observed counts with expected counts. Comes as a *goodness-of-fit* test or a *test of association*.
+
+**Coefficient of determination (r²)**: The proportion of variation in one variable explained by another (in correlation or regression).
+
+**Coefficient of variation (CV)**: Standard deviation as a percentage of the mean. Used to compare variability across different scales.
+
+**Cohen's d**: An effect size for a difference between two means: the difference divided by the standard deviation.
+
+**Confidence interval (95% CI)**: A range of values likely to contain the true population value. In repeated studies, 95% of such intervals would contain it.
+
+**Confounding**: When an unwanted variable changes along with the treatment, so their effects can't be separated.
+
+**Conservative test**: A test with a lower chance of type I errors (and so a higher chance of type II errors).
+
+**Contingency table**: A table of counts classified by two categorical variables.
+
+**Continuous variable**: A variable that can take any value within a range (length, mass, concentration).
+
+**Control**: A group or condition used for comparison that experiences everything except the treatment.
+
+**Correlation**: A measure of how closely two variables vary together, without assuming cause and effect.
+
+**Cramér's V**: A measure of the strength of association in a contingency table, from 0 (none) to 1 (perfect).
+
+**Critical value**: The value of a test statistic that marks the boundary of the most extreme α (e.g., 5%) of its null distribution. A statistic beyond it is significant.
+
+**Degrees of freedom (df)**: The number of independent pieces of information available to estimate something. Depends on sample size and the number of groups or categories.
+
+**Derived variable**: A variable calculated from others (ratio, percentage, rate, index).
+
+**Descriptive statistics**: Numbers that summarize data, such as the mean, median, and standard deviation.
+
+**Discrete variable**: A variable with only certain possible values, usually whole numbers (counts).
+
+**Dunn's test**: A post hoc test after a significant Kruskal–Wallis test, comparing the mean ranks of each pair of groups.
+
+**Effect size**: A measure of how large an effect is, independent of sample size (e.g., Cohen's d, r², relative risk).
+
+**Expected count (E)**: The count predicted in a category or cell if the null hypothesis were true.
+
+**Extrapolation**: Making predictions outside the range of the data. Unreliable.
+
+**F-distribution**: The distribution of a ratio of two variances. The reference distribution for ANOVA.
+
+**F-ratio**: In ANOVA, between-group variance divided by within-group variance.
+
+**Factor variable**: A categorical variable that defines groups (treatment, species, sex). Its categories are the *levels*.
+
+**Fisher's exact test**: A test of association for small contingency tables, used when expected counts are too small for chi-square.
+
+**Flat file (tidy data)**: A data layout with one row per observational unit, one column per variable, and one value per cell.
+
+**Heteroskedasticity**: Unequal variance in the response across values of a predictor or across groups. Shows up as a fan-shaped residual plot.
+
+**Histogram**: A graph of the distribution of a continuous variable, grouped into classes with no gaps between bars.
+
+**Interquartile range (IQR)**: The range of the middle 50% of the data (Q3 − Q1).
+
+**Interval variable**: A numeric variable where differences are meaningful but zero is arbitrary (e.g., temperature in °C).
+
+**Kruskal–Wallis test**: A rank-based alternative to one-way ANOVA.
+
+**Mann–Whitney U test**: A rank-based alternative to the two-sample t-test.
+
+**Mean**: The arithmetic average.
+
+**Median**: The middle value when data are ranked.
+
+**Mode**: The most common value.
+
+**Nominal variable**: A categorical variable whose categories have no order (e.g., species, blood group).
+
+**Non-parametric test**: A test that makes few assumptions about the data's distribution, usually by working with ranks.
+
+**Normal distribution**: The symmetric, bell-shaped distribution described by a mean and standard deviation.
+
+**Null distribution**: The distribution a test statistic would follow if the null hypothesis were true.
+
+**Null hypothesis (H₀)**: The hypothesis of no difference, no effect, or no relationship. It is what a statistical test actually tests.
+
+**Odds ratio (OR)**: The odds of an outcome in one group divided by the odds in another.
+
+**Omnibus test**: A test of one overall null hypothesis across all groups at once (e.g., ANOVA, Kruskal–Wallis), followed by post hoc tests if significant.
+
+**Ordinal variable**: A categorical variable whose categories have a natural order (e.g., mild, moderate, severe).
+
+**Outlier**: An observation far from the rest of the data. Always check outliers for errors.
+
+**P-value**: The probability of getting data at least as extreme as yours if the null hypothesis is true.
+
+**Parametric test**: A test that assumes the data follow a particular distribution, usually normal.
+
+**Pearson residual**: (O − E) / √E for a cell in a chi-square analysis. Shows which cells differ most from expectation.
+
+**Phi (φ)**: A measure of association strength for 2 × 2 tables, from 0 to 1.
+
+**Poisson distribution**: The distribution of counts of random, independent events in a fixed unit of time or space. Its mean equals its variance.
+
+**Post hoc test**: A follow-up test after a significant ANOVA to find which groups differ (e.g., Tukey HSD).
+
+**Power**: The probability that a test detects an effect that really exists (1 − β).
+
+**Precision**: How close repeated measurements are to each other. Compare *accuracy*.
+
+**Prediction interval**: In regression, the range in which a single new observation is expected to fall.
+
+**Ratio variable**: A numeric variable with a true zero, so ratios are meaningful (e.g., mass, length, counts).
+
+**Regression**: Fitting a line to predict a response variable from a predictor variable.
+
+**Relative risk (RR)**: The probability of an outcome in one group divided by the probability in another.
+
+**Residual**: The difference between an observed value and the value predicted by a model.
+
+**Response variable**: The variable you measure as the outcome (y). Also called the *dependent variable*.
+
+**Sample**: The subset of a population that is actually measured.
+
+**Sampling distribution**: The distribution of a statistic (such as the mean) over many repeated samples.
+
+**Sign test**: A non-parametric test for paired (or one-sample) data that uses only whether each difference is positive or negative.
+
+**Skewness**: Lack of symmetry in a distribution. Right (positive) skew has a long right tail.
+
+**Spearman's rank correlation (rₛ)**: A rank-based alternative to Pearson's correlation.
+
+**Standard deviation (SD)**: A measure of how spread out individual values are around the mean, in the same units as the data.
+
+**Standard error (SE)**: The standard deviation of the sample mean: SD ÷ √n. Measures how precisely the mean is estimated.
+
+**Stratified random sampling**: Dividing an area or population into zones and sampling randomly within each.
+
+**Test statistic**: A single number calculated from the data (t, F, χ², r, U…) that is compared with its null distribution to get a P-value.
+
+**Transformation**: Applying the same mathematical function (such as a log) to every data point, usually to meet test assumptions.
+
+**Type I error**: Rejecting a true null hypothesis (a false positive).
+
+**Type II error**: Failing to reject a false null hypothesis (a false negative).
+
+**Variance (s²)**: The average squared deviation from the mean.
+
+
+**Welch's t-test**: A version of the two-sample t-test that does not assume equal variances.
+
+**z-score**: How many standard deviations a value lies from the mean: z = (x − μ) / σ.

@@ -1,0 +1,83 @@
+# Measurement and sampling {#sec-sampling}
+
+::: {.source-note}
+**Unit 1 · Week 2**  
+**Adapted from** Dytham (2011), Chapter 4 “Sampling,” and Chapter 5 “Types of measurement,” pp. 25–28 and 34–36. [Open Dytham at p. 25]({{< var dytham-pdf >}}#page=43){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+accuracy · precision · measurement error · sample unit · random sample · random walk · stratified random sample · systematic sample · sampling bias
+:::
+
+Good statistics can't rescue bad data. This chapter is about the two places where data quality is won or lost: **how you measure** and **who (or what) you measure**.
+
+## Measurement
+
+### Accuracy vs. precision
+
+These two words are often mixed up.
+
+* **Accuracy** is how close a measurement is to the true value.
+* **Precision** is how close repeated measurements are to *each other*.
+
+![Accuracy and precision are different things. A balance that is never calibrated may give the same wrong weight every time: precise but not accurate.](images/accuracy-precision.png){#fig-accuracy}
+
+Record values to the accuracy you actually measured. If your balance reads to 0.1 g, write 5.0 g, not 5 g or 5.00 g.
+
+**How accurate do you need to be?** More accuracy usually means slower measurement and fewer data, another trade-off. A useful rule of thumb: aim for **between 30 and 300 possible steps** between your smallest and largest value. Measuring to more decimal places than that rarely improves anything.
+
+## Sampling: the basics
+
+You almost never measure every individual in a population, so you take a **sample**. A few general rules apply to almost every study:
+
+* **More observations are usually better** than fewer.
+* **Balanced sampling is better.** When comparing groups, take the same number from each.
+* **Samples should be random.** Every individual should have an equal chance of being picked. This is harder than it sounds. Pitfall traps catch the beetles that wander the most, so they are biased toward active species. Picking "the plant nearest a random point" favors isolated plants over those in the middle of clumps (@fig-sampling below shows this visually).
+* **Each individual should be measured once**, or every individual should be measured the same number of times. Accidentally re-measuring the same clone or animal on a second site visit breaks this rule.
+
+Each set of observations you collect is called a **variable**: anything you can record that can differ from one individual to the next.
+
+## Sampling: how to choose who gets measured
+
+Almost every statistical test assumes your sample was taken **at random** from the population you want to learn about. In practice you can never count every individual, so you study a subset and extrapolate. How you choose that subset matters a great deal.
+
+If organisms were spread perfectly evenly, one small sample would be enough. Real populations are almost always **random** or **clumped**, so a single sample can give a very misleading estimate. Planning a sampling strategy involves four decisions.
+
+### 1. Choose the sample unit
+
+A **sample unit** is the thing you take one observation from. It can be:
+
+* **Natural:** a leaf, a fish, a patient, a blood sample.
+* **Arbitrary:** a 1 m² quadrat, a 50 m transect, a pitfall trap.
+* **A unit of time:** the number of bee visits to a flower in a 10-minute window.
+
+For arbitrary units, there is a trade-off: bigger quadrats take longer to survey, so you can do fewer of them.
+
+### 2. Choose how many sample units
+
+This is usually limited by time and people. More units give more accurate tests, but **don't trade quality for quantity**. Sloppy measurements add noise and weaken your statistics. Dytham's rough rule of thumb:
+
+* **At least 20 observations** per sample for a measured (continuous) variable.
+* **Many more** than that for a simple categorical variable (such as infected / not infected).
+
+### 3. Position the sample units to get a random sample
+
+![Four ways to place quadrats over the same clumped plant population (gray dots). Random and stratified random sampling are unbiased. Systematic sampling is common and practical but isn't truly random. "Nearest plant to a random point" (×) is biased: isolated plants at the edges of clumps are much more likely to be picked than plants in the middle.](images/sampling-strategies.png){#fig-sampling}
+
+* **Simple random sampling:** Use random numbers to generate coordinates for each quadrat. This is better than "throwing" a quadrat over your shoulder, which always lets some unconscious observer bias creep in.
+* **Random walks:** Walk a random number of paces, sample, repeat. Fast and needs no setup, but the observer can still bias where they end up.
+* **Stratified random sampling:** Divide the area into equal zones (strata) and take the same number of random samples in each. This keeps you from accidentally clustering all your samples in one part of a patchy (heterogeneous) habitat. If the zones are different habitats of different sizes, sample each in proportion to its area.
+* **Systematic sampling:** Place units on a regular grid. It is easy and often gives good estimates, but it isn't strictly random, which is what most tests assume.
+
+Choosing *individuals* at random is surprisingly hard. The only truly random way is to number every individual and draw numbers, which is rarely practical in the field. In the lab or clinic (for example, randomly assigning mice or patients to treatments), it is very achievable.
+
+### 4. Think about timing
+
+Populations change with season, time of day, tide, and weather. Intertidal snails sampled at low tide on a hot afternoon will look very different from those sampled on a cool morning. Either build timing into your sampling plan (sample all sites at the same time of day) or record it so you can account for it later.
+
+### Try it: how big should a sample be?
+
+::: {.ix data-ix="sampling"}
+:::

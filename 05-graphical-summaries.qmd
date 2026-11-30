@@ -1,0 +1,87 @@
+# Graphical summaries {#sec-graphs}
+
+::: {.source-note}
+**Unit 1 · Week 3**  
+**Adapted from** Dytham (2011), Chapter 6 “Descriptive and presentational techniques” (displaying data), pp. 49–55 and 62–71. [Open Dytham at p. 49]({{< var dytham-pdf >}}#page=67){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+bar chart · histogram · pie chart · box plot · error bars · scatterplot · multiple scatterplot · trend line · axis truncation
+:::
+
+## Two reasons to make a graph
+
+Graphs and summaries do two different jobs:
+
+1. **Communicating to a reader.** The goal is clarity with minimum effort for the reader. Keep it simple.
+2. **Exploring your own data.** Here, try many views. Looking at your data from different angles helps you spot errors and outliers and can suggest new questions.
+
+Always graph your data **before** running a test. A graph often tells you most of the story, and it catches problems a test would silently ignore.
+
+## Showing a single variable
+
+A box plot (@fig-boxplot in @sec-describe) works for any measured variable. The other common single-variable graphs are below.
+
+### Bar charts, histograms, and pie charts
+
+These three are often confused. The right choice depends on the type of variable.
+
+![Left: a bar chart of a discrete count (bird species seen in 15 minutes); the gaps show that only whole numbers are possible. Middle: a histogram of a continuous measurement (beetle wing-case length); no gaps, because the classes are slices of a continuous scale. Right: a pie chart of blood groups, which have no natural order.](images/bar-hist-pie.png){#fig-barhistpie}
+
+| Chart | Use for | Rules |
+|---|---|---|
+| **Bar chart** | Discrete data with a modest number of possible values | One bar per value; **gaps between bars**; frequency on the y-axis |
+| **Histogram** | Continuous data | Group values into classes; **no gaps**; frequency on the y-axis |
+| **Pie chart** | Categories with **no natural order** (blood groups, tree species, *Drosophila* mutants) | Fewer than about 10 slices; label slices clearly |
+
+**How many classes in a histogram?** A rule of thumb is **12–20 classes**, or about √*n* classes, where *n* is the number of observations. Use common sense: small samples need fewer classes. Equal-width classes are much easier to read.
+
+If the categories *do* have a natural order (such as five ripeness stages, or disease severity from mild to severe), use a bar chart rather than a pie chart, so the order is preserved.
+
+::: {.callout-warning}
+## Common mistake
+3-D bars, shadows, and other decorations make it harder to see exactly where the top of each bar is. Keep graphs flat and simple.
+:::
+
+## Comparing two or more groups
+
+When one variable is split into groups by a factor variable (such as sex, species, or treatment), show the groups side by side **on the same axis scale**.
+
+![Moth wing length for males and females (factor variable = sex). Left: box plots show the median, IQR, and range. Right: means with 95% confidence intervals, plotted next to the raw data. The intervals don't come close to overlapping, a strong visual hint of a real difference.](images/moth-boxplot-ci.png){#fig-moth}
+
+* **Box plots** are excellent for comparing medians and spreads, and they make no assumptions about distribution.
+* **Means with error bars** (preferably 95% CIs) are the standard way to show groups that will be compared with a t-test or ANOVA. Unlike the IQR, CIs are always symmetric around the mean.
+
+If you draw separate graphs for each group, force them to use **identical axis scales**. Software often rescales each graph automatically, which makes visual comparison misleading.
+
+## Showing the relationship between two variables
+
+### Scatterplots
+
+When you measure two variables on each individual (for example, water pH and flow rate at each stream site), start with a **scatterplot**. If you suspect one variable influences the other, put the "cause" on the x-axis.
+
+![Left: a multiple scatterplot uses different colors (or symbols) for two sites. Middle: adding a trend line to weak, non-significant data makes the eye see a relationship that isn't supported. Right: starting the y-axis just below the lowest value makes a tiny change look dramatic.](images/scatter-lessons.png){#fig-scatter}
+
+Every graph needs clear **axis labels with units**, and a **caption** that lets a reader understand the figure without reading the main text.
+
+### When to add a line
+
+**Joining points with lines:** Only connect points if intermediate values are possible. Connecting mean growth at 15, 20, 25, and 30 °C makes sense, since 22 °C is a real temperature. Connecting mean egg mass for clutches of 4 and 5 eggs does not, because there is no clutch of 4.5 eggs. Similarly, don't join means of categories like species or sexes.
+
+**Fitted (best-fit) lines:** A fitted line powerfully draws the eye, and it can convince a reader that a relationship exists when it doesn't (@fig-scatter, middle). Only add a fitted line if:
+
+* you believe there is a cause-and-effect relationship, **and**
+* you have done (or will do) a regression, and want to use one variable to predict the other.
+
+When you do show a regression line, show its **95% confidence band** too (see @fig-regression), and don't extend the line beyond the range of your data.
+
+::: {.callout-warning}
+## Common mistake
+**Truncated or mismatched axes.** Starting the y-axis just below your lowest value can make a small change look like a dramatic increase (@fig-scatter, right), especially when no measure of variation is shown. Using two different y-axes for two lines on the same graph also invites readers to see relationships that aren't there.
+:::
+
+### More than two variables
+
+Three-dimensional scatterplots and surface plots look impressive but are very hard to read. Points at the front hide points at the back, and surfaces can invent values where there were no data. A series of two-dimensional scatterplots, or one scatterplot using different symbols for groups, is almost always clearer.

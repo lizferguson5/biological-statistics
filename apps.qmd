@@ -1,0 +1,102 @@
+# Interactive course apps {#sec-apps}
+
+Alongside the small interactive figures inside each chapter, there is a set of full interactive labs built for Biological Statistics courses. Each one runs in any web browser (laptop, tablet, or phone) with nothing to install or log in to. They follow the order of the course, so you can open the app for whatever week you're in.
+
+::: {.callout-tip}
+## How to use these
+Read the chapter first so you know the vocabulary, then open the app and work through its tabs in order. Most tabs end with a short **Try this** list that matches the Canvas questions.
+:::
+
+## Unit 2: Hypothesis testing and t-tests
+
+### Probability Basics {.unnumbered}
+
+**Goes with:** @sec-probability · Week 5
+
+Probability is the foundation of every P-value. This app turns the probability lecture into something you can click through:
+
+* **Estimate from data:** run 1 to 1,000 coin or die trials and watch the relative frequency (p = x/n) settle toward the true probability. Small samples jump around; large samples converge.
+* **OR, AND, and NOT rules:** see when to add probabilities (mutually exclusive events) and when to multiply them (independent events).
+* **ABO blood-type inheritance:** use the rules on real genetics, step by step.
+* **Empirical tables:** calculate probabilities from a table of observed counts.
+
+[Open Probability Basics ↗](https://lizferguson5.github.io/probability-basics/){.btn .btn-outline-primary target="_blank"} [Source code](https://github.com/lizferguson5/probability-basics){target="_blank"}
+
+### Exploring Confidence Intervals (Toothpick Challenge) {.unnumbered}
+
+**Goes with:** @sec-describe, @sec-ci · Week 5
+
+A companion to the in-class Toothpick Challenge. Your group times how fast you can break toothpicks with each hand, then enters the times here. In six sections, the app builds the **standard deviation**, the **standard error**, and the **confidence interval** from your own data, so you see where each number comes from instead of just plugging it into a formula. A "Show worked answer" button helps if you get stuck.
+
+[Open Exploring Confidence Intervals ↗](https://lizferguson5.github.io/exploring-confidence-intervals/){.btn .btn-outline-primary target="_blank"} [Source code](https://github.com/lizferguson5/exploring-confidence-intervals){target="_blank"}
+
+### Z, t & p-Values Lab ("Usual or Unusual?") {.unnumbered}
+
+**Goes with:** @sec-distributions, @sec-hypothesis, @sec-mechanics · Week 6
+
+The bridge from the normal distribution to hypothesis testing:
+
+1. **Normal curve and 68/95/99.7:** light up the 1, 2, and 3 SD zones on a tree-height curve and convert any height to a z-score.
+2. **Z vs. t:** slide the sample size and watch the t-distribution's critical value shrink toward Z's 1.96.
+3. **Test statistic and p-value:** move a tomato-fertilizer result along the curve and watch the shaded p-value and the decision update.
+4. **Type I, type II, and power:** see false positives and false negatives on two curves, and simulate 100 studies at a time.
+5. **Scenarios:** ER wait times, cholesterol, trout feed, sparrows, and blue crabs, worked with real Z and t tables.
+
+[Open the Z, t & p-Values Lab ↗](https://lizferguson5.github.io/z-t-p/){.btn .btn-outline-primary target="_blank"} [Source code](https://github.com/lizferguson5/z-t-p){target="_blank"}
+
+### Two-Sample t-Test Lab {.unnumbered}
+
+**Goes with:** @sec-ttest · Week 7
+
+An interactive version of the Student's t-test worksheet. Nine tabs take you from **choosing the right t-test** (independent vs. paired), through a **signal-vs-noise** playground, to fully worked examples: lizard tail lengths, tree frog body mass (with self-checking answer boxes), and red-winged blackbird antibodies (paired). There's also a tab comparing **Student's and Welch's** t-tests when variances differ.
+
+[Open the Two-Sample t-Test Lab ↗](https://lizferguson5.github.io/two-samples/){.btn .btn-outline-primary target="_blank"} [Source code](https://github.com/lizferguson5/two-samples){target="_blank"}
+
+## Unit 3: Extending beyond t-tests
+
+### Transformation Lab {.unnumbered}
+
+**Goes with:** @sec-transform · Week 9
+
+What do you do when data break the normality assumption? This lab shows **why** we transform, using animated histograms of skewed C-reactive protein (CRP) values, and then lets you practice exponential (eˣ), log₁₀, and natural-log transformations with a calculator always on screen. The final **back-transform lab** walks through 12 patients' CRP data: check normality, transform, analyze, and convert the results back into real units.
+
+[Open the Transformation Lab ↗](https://lizferguson5.github.io/transformations/){.btn .btn-outline-primary target="_blank"} [Source code](https://github.com/lizferguson5/transformations){target="_blank"}
+
+### Randomization Test Lab ("Shuffle the Labels") {.unnumbered}
+
+**Goes with:** @sec-transform · Week 9
+
+A non-parametric approach you can *see*. Female pseudoscorpions mated either with the same male twice or with two different males. Does that change how many broods they produce? Shuffle the group labels once, then thousands of times, to build a null distribution and calculate a p-value with no normality assumption at all. A second tab runs the same test on any two groups of data you paste in.
+
+[Open the Randomization Test Lab ↗](https://lizferguson5.github.io/randomization-tests/){.btn .btn-outline-primary target="_blank"} [Source code](https://github.com/lizferguson5/randomization-tests){target="_blank"}
+
+### ANOVA Explorer {.unnumbered}
+
+**Goes with:** @sec-anova · Week 10
+
+ANOVA is easy to memorize as a formula and hard to understand. This app makes the **sources of variation** visible: every patient's deviation in an antibiotic trial is drawn as a line, color-coded as **total**, **between-group**, or **within-group (residual)**, and animated so you can watch total variation split into its pieces. In the second tab you calculate the full ANOVA table by hand for the same 18 patients, with instant checking and step-by-step help.
+
+[Open the ANOVA Explorer ↗](https://lizferguson5.github.io/anova-explorer/){.btn .btn-outline-primary target="_blank"} [Source code](https://github.com/lizferguson5/anova-explorer){target="_blank"}
+
+### BioReg: Regression Explorer {.unnumbered}
+
+**Goes with:** @sec-regression · Week 11
+
+Running a regression is easy. Judging whether the model is *appropriate* is the real skill. BioReg computes the equation, R², p-value, confidence interval, and sums of squares live, and puts the **diagnostic plots** (residuals vs. fitted values, residual distribution) front and center. Explore biological example data sets that each teach a different lesson (including curvature and heteroskedasticity), generate data with sliders, or paste in data your class collected and step through the full analysis.
+
+[Open BioReg ↗](https://lizferguson5.github.io/regression-explorer/){.btn .btn-outline-primary target="_blank"} [Source code](https://github.com/lizferguson5/regression-explorer){target="_blank"}
+
+## Quick index
+
+| Week | Topic | App |
+|:---:|---|---|
+| 5 | Confidence intervals and probability | [Probability Basics](https://lizferguson5.github.io/probability-basics/), [Exploring Confidence Intervals](https://lizferguson5.github.io/exploring-confidence-intervals/) |
+| 6 | Normal distribution, one-sample t-test | [Z, t & p-Values Lab](https://lizferguson5.github.io/z-t-p/) |
+| 7 | Two-sample t-test | [Two-Sample t-Test Lab](https://lizferguson5.github.io/two-samples/) |
+| 9 | Transformations and nonparametrics | [Transformation Lab](https://lizferguson5.github.io/transformations/), [Randomization Test Lab](https://lizferguson5.github.io/randomization-tests/) |
+| 10 | ANOVA and post hoc tests | [ANOVA Explorer](https://lizferguson5.github.io/anova-explorer/) |
+| 11 | Correlation and regression | [BioReg](https://lizferguson5.github.io/regression-explorer/) |
+
+: All interactive apps, by course week. {.table-sm}
+
+All apps are open source on [GitHub](https://github.com/lizferguson5){target="_blank"}.

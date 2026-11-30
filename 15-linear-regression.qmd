@@ -1,0 +1,156 @@
+# Simple linear regression: predicting one variable from another {#sec-regression}
+
+::: {.source-note}
+**Unit 3 · Week 11**  
+**Adapted from** Dytham (2011), Chapter 8 “Regression” and “‘Standard’ linear regression,” pp. 219–226, with notes on fitted lines from Chapter 6, pp. 67–68. [Open Dytham at p. 219]({{< var dytham-pdf >}}#page=237){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+regression · response variable (y) · predictor variable (x) · line of best fit · slope (b) · intercept (a) · least squares · residual · r² · confidence band · prediction interval · extrapolation · heteroskedasticity
+:::
+
+## The question regression answers
+
+Regression goes one step further than correlation. It asks: **how does the response variable change as the predictor variable changes, and can I use one to predict the other?**
+
+That implies a **direction**:
+
+* the **predictor** (x, the "cause," also called the explanatory or independent variable) goes on the x-axis;
+* the **response** (y, the "effect," also called the dependent variable) goes on the y-axis.
+
+Regression is especially appropriate when the **researcher sets the x values**: doses, temperatures, pH levels, nutrient concentrations, or time points.
+
+| Biology question | Predictor (x) | Response (y) |
+|---|---|---|
+| How does temperature affect *Daphnia* heart rate? | Water temperature (set) | Heartbeats per minute |
+| How does drug dose affect blood pressure? | Dose (set) | Change in systolic pressure |
+| How fast do coral fragments grow? | Days since transplant | Fragment mass |
+| How does light intensity affect photosynthesis? | Light level (set) | O₂ production |
+
+::: {.callout-tip}
+## Key idea
+If you can't decide which of your two variables is the "cause," regression is probably the wrong tool. Use correlation instead (@sec-correlation).
+:::
+
+## The line of best fit
+
+Linear regression fits the straight line
+
+$$y = a + b x$$
+
+through the data, where
+
+* **b = slope:** how much y changes, on average, for each one-unit increase in x. A positive slope means y increases with x, a negative slope means y decreases, and a slope of 0 means no relationship.
+* **a = intercept** (also called the *constant*): the predicted value of y when x = 0.
+
+### Residuals: what the line doesn't explain
+
+Real points rarely sit exactly on the line. The vertical distance from each point to the line is its **residual**:
+
+$$\text{residual} = \text{observed } y - \text{predicted } y$$
+
+![Residuals (orange) are the vertical gaps between each observation and the fitted line. The best-fit line is the one that makes the sum of the *squared* residuals as small as possible, which is why it's called a "least-squares" line.](images/residuals-anatomy.png){#fig-resid-anatomy}
+
+## What the test tests
+
+Regression output usually includes two hypothesis tests:
+
+1. **Slope test (the important one).** H₀: the slope is zero, so y doesn't change with x. A significant result (P < 0.05) means there is a relationship.
+2. **Intercept test.** H₀: the intercept is zero, so the line passes through the origin. This is often of little biological interest.
+
+It also reports **r²**: the proportion of variation in y explained by the line. Another way to think about r²: if you had to predict y with no information about x, your best guess would be the overall mean of y. r² tells you how much better your predictions get when you use the regression line instead.
+
+## A worked example: drug uptake and stomach pH
+
+::: {.callout-note}
+## Biology in action
+Researchers suspect that stomach acidity affects how well an experimental drug crosses the stomach lining. Using stomach-tissue preparations and a fixed drug concentration, they **set** six pH levels and measured drug uptake (mg/h) four times at each.
+
+| pH | 0.6 | 0.8 | 1.0 | 1.2 | 1.4 | 1.6 |
+|---|---:|---:|---:|---:|---:|---:|
+| Uptake | 11.32 | 11.29 | 11.37 | 11.32 | 11.32 | 11.49 |
+| | 11.31 | 11.22 | 11.40 | 11.31 | 11.36 | 11.52 |
+| | 11.22 | 11.18 | 11.38 | 11.35 | 11.40 | 11.38 |
+| | 11.23 | 11.21 | 11.37 | 11.32 | 11.35 | 11.49 |
+
+This is a good fit for regression: pH is set by the researchers (and measured essentially without error), and uptake is the response.
+:::
+
+**Step 1: Plot the data first,** before adding any line, to see the shape of the relationship.
+
+**Step 2: Fit the regression.**
+
+| | Estimate | SE | t | P |
+|---|---:|---:|---:|---:|
+| Intercept (a) | 11.127 | 0.041 | 274.3 | < 0.001 |
+| Slope (b) | 0.192 | 0.035 | 5.45 | < 0.001 |
+
+: Regression coefficients: uptake on pH. r² = 0.574; F₁,₂₂ = 29.65, P < 0.001. {.table-sm}
+
+![Drug uptake against stomach pH, with the best-fit line, its 95% confidence band (darker), and the 95% prediction interval (lighter). The line stops at the edges of the data.](images/regression-uptake.png){#fig-regression}
+
+**Step 3: Interpret.**
+
+* **Slope = 0.192:** for every 1-unit increase in pH, uptake increases by about 0.19 mg/h. The slope is significantly different from zero (P < 0.001), so uptake really does depend on pH.
+* **r² = 0.574:** pH explains about **57%** of the variation in uptake. The other 43% is due to other things (measurement error, tissue differences, and so on).
+* **Prediction:** at pH 1.3, predicted uptake = 11.127 + 0.192 × 1.3 ≈ **11.38 mg/h**.
+
+**How to report it:**
+
+> Drug uptake increased significantly with pH (linear regression: uptake = 11.13 + 0.19 × pH; F₁,₂₂ = 29.65, P < 0.001, r² = 0.57).
+
+## Confidence bands vs. prediction intervals
+
+@fig-regression shows two shaded regions, and they answer different questions:
+
+* The **95% confidence band** (darker) shows where the *true regression line* probably lies. It's narrowest in the middle of the data and flares out at the ends, because we're most certain about the line near the center of our data.
+* The **95% prediction interval** (lighter, always wider) shows where we'd expect *a single new observation* to fall. It's wider because individuals scatter around the line.
+
+A regression line shown in a figure should be accompanied by its confidence band. A very wide band means the line is not very reliable.
+
+## Assumptions of linear regression
+
+Dytham calls regression possibly the most abused statistic in biology, because its assumptions are so often ignored. Linear regression assumes:
+
+1. **x is measured without (much) error,** and ideally is set by the researcher.
+2. **The relationship is a straight line.**
+3. **y is normally distributed** at each value of x.
+4. **The variation in y is the same at every value of x.** Unequal variation is called **heteroskedasticity**, and it's very common in biology: variance usually increases as x increases.
+5. **Observations are independent.**
+
+### Check the assumptions with a residual plot
+
+Plotting residuals against x (or against the predicted values) is the best diagnostic. You want a shapeless cloud.
+
+![Residual plots. Left: random scatter around zero, so assumptions look fine. Middle: a curve means a straight line is the wrong shape; consider a curved (polynomial) model or a transformation. Right: a fan shape is heteroskedasticity, where variation grows with x.](images/residual-patterns.png){#fig-residual-patterns}
+
+If a residual plot shows a problem, see @sec-transform for options. A log transformation of a right-skewed predictor often straightens a relationship.
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Interactive app: BioReg: Regression Explorer
+Explore residual plots, R², and assumption checks on biological data sets, a simulator, or your own class data.
+
+[Open BioReg: Regression Explorer ↗](https://lizferguson5.github.io/regression-explorer/){.btn .btn-sm .btn-outline-primary target="_blank"}
+:::
+
+## Using regression responsibly
+
+::: {.callout-warning}
+## Common mistake: extrapolation
+Only predict y for x values **within the range of your data**. Outside that range, you have no idea whether the relationship stays straight.
+
+![Enzyme reaction rate rises steeply at low substrate concentrations, then levels off. A line fitted to low concentrations only (blue) wildly overpredicts if extended (red dashed).](images/extrapolation.png){#fig-extrap}
+:::
+
+* **Don't predict x from y.** It's tempting to rearrange the equation to find the pH needed for a target uptake, but the regression was fitted to minimize errors in y, not x. Rearranging it gives biased answers.
+* **Don't use regression as a substitute for correlation** when your data don't meet the assumptions of Pearson's r. Regression has its own assumptions, and they are unlikely to hold if correlation was the right framework in the first place. Use Spearman instead.
+* **Don't force a line onto unrelated variables.** If neither variable is plausibly the response, use correlation.
+
+## Beyond simple linear regression (a preview)
+
+* **Polynomial regression** fits a curve (such as a quadratic) when the relationship isn't straight.
+* **Logistic regression** is used when the response is a yes/no outcome or a proportion (survived/died, infected/healthy).
+* **Multiple regression** uses several predictors at once (for example, predicting blood pressure from age, salt intake, and body mass).
+* **Model II regression** is used when x is also measured with substantial error, as when both variables are body measurements.

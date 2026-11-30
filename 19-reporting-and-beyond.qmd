@@ -1,0 +1,105 @@
+# Reporting results, and where to go next {#sec-reporting}
+
+::: {.source-note}
+**Putting it together**
+**Adapted from** Dytham (2011), “Hints and tips” (pp. 285–288), Chapter 7 “Two-way ANOVA” and “Repeated-measures ANOVA” (pp. 123–175), Chapter 8 “Logistic regression,” “Polynomial regression,” “Multiple regression,” and “ANCOVA” (pp. 230–243), and Chapter 9 “Tests for data exploration” (pp. 244–263). The reporting guidance is new material. [Open Dytham at p. 230]({{< var dytham-pdf >}}#page=248){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+results section · figure caption · effect size · discussion · two-way ANOVA · interaction · repeated measures · logistic regression · multiple regression · ANCOVA · generalized linear model (GLM) · generalized additive model (GAM) · mixed model · principal component analysis (PCA)
+:::
+
+## Writing up results
+
+A statistical result isn't finished until someone else can understand it. Good results sections follow a predictable pattern.
+
+### The results sentence
+
+Lead with the **biology**, then give the statistics in parentheses as evidence:
+
+> Fertilized tomato plants produced heavier fruit than control plants (mean 168 g vs. 142 g; independent-samples t-test, t₁₈ = 2.99, P = 0.008).
+
+Every results sentence should include:
+
+1. **What happened, in biological terms**, including the direction ("heavier," "fewer," "increased with").
+2. **Descriptive statistics** that show the size of the effect: means (or medians), and SD, SE, or a 95% CI.
+3. **The test used**, the **test statistic**, its **degrees of freedom**, and the **P-value**.
+4. Where useful, an **effect size** (r², R², Cohen's d, relative risk).
+
+::: {.callout-warning}
+## Common mistakes in results sections
+* "The results were significant (P < 0.05)." Significant *what*? In which direction? Always say what differed or was related.
+* Reporting only the P-value without the means or the effect size.
+* Writing "P = 0.000." Software rounds; write **P < 0.001**.
+* Interpreting or explaining the results. Save "why" for the discussion.
+:::
+
+### How to report each test
+
+| Test | Example report |
+|---|---|
+| One-sample t-test | t₁₁ = −4.05, P = 0.0019 |
+| Two-sample or paired t-test | t₈ = 3.92, P = 0.0044 (say which t-test) |
+| Mann–Whitney U | U = 1, P = 0.02 (n₁ = 5, n₂ = 5) |
+| Wilcoxon signed-rank | V = 27, P = 0.031 (n = 7 pairs) |
+| One-way ANOVA | F₂,₁₂ = 11.88, P = 0.0014; then Tukey results or letters on the figure |
+| Kruskal–Wallis | H = 8.66, df = 2, P = 0.013 |
+| Pearson correlation | r = 0.88, df = 4, P = 0.020 |
+| Spearman correlation | rₛ = 0.77, n = 6, P = 0.072 |
+| Linear regression | y = 11.13 + 0.19x; F₁,₂₂ = 29.65, P < 0.001, r² = 0.57 |
+| Chi-square | χ² = 11.04, df = 3, P = 0.012 |
+| Fisher's exact test | P = 0.027 (n = 22) |
+
+: How to report the tests in this course. {.table-sm}
+
+### Figures and captions
+
+Every figure needs a **caption** that lets a reader understand it without reading the main text. A good caption says:
+
+* **what** is plotted (e.g., "Mean grain mass (± 95% CI) of three cultivars"),
+* **what the error bars or symbols mean** (SD, SE, or CI; what the letters above bars mean),
+* the **sample size**, and
+* the **key statistical result**, if it isn't in the text.
+
+In most journals, figure captions go **below** the figure and table titles go **above** the table.
+
+### Results vs. discussion
+
+The **results** section reports what you found, without interpretation. The **discussion** explains what it means: Do the results support your hypothesis? How do they compare with other studies? What are the limitations (sample size, design, unmet assumptions)? What should be done next? A useful habit: if a sentence contains "because," "suggests," or "may," it probably belongs in the discussion.
+
+## Beyond this course
+
+The tests in this reader cover most simple biological studies. Real research often needs more flexible tools, and you'll meet these in papers. They all build on the ideas you've learned here.
+
+| Method | When it's used | Biology example |
+|---|---|---|
+| **Two-way ANOVA** | Two factor variables at once, including their **interaction** | Does a drug's effect on blood pressure differ between sexes? |
+| **Repeated-measures ANOVA** | The same individuals measured three or more times | Blood glucose at 0, 30, 60, and 120 min after a meal |
+| **Multiple regression** | Several predictors of one response | Predicting bird abundance from forest cover, elevation, and road density |
+| **ANCOVA** | Comparing groups while adjusting for a continuous covariate | Comparing growth of fish on two diets, adjusting for starting size |
+| **Logistic regression** | A yes/no response | Probability a frog is infected with chytrid as water temperature changes |
+| **Generalized linear models (GLMs)** | Responses that aren't normal: counts, proportions, yes/no | Number of parasites per host (Poisson GLM) |
+| **Generalized additive models (GAMs)** | Smooth, non-linear relationships | Seasonal patterns in phytoplankton abundance |
+| **Mixed models** | Data with structure: repeated measures, sites, families | Growth of seedlings measured in several plots at several sites |
+| **PCA and other multivariate methods** | Many response variables at once | Grouping fish populations by a dozen body measurements |
+
+: Methods beyond an introductory course. {.table-sm}
+
+::: {.callout-tip}
+## Key idea
+These methods aren't a different kind of statistics. A GLM is a regression that allows non-normal responses, and a mixed model is an ANOVA or regression that accounts for grouping. If you understand the response variable, the factor variables, the assumptions, and signal vs. noise, you already have the foundation for all of them.
+:::
+
+## Hints and tips from Dytham
+
+Dytham ends his book with a list of practical tips. These are the ones most useful to biology students:
+
+* **Save often and back up** your data in more than one place.
+* **Do data entry and editing in a spreadsheet**, then move the data to your statistics program.
+* **Balance your sampling** design: equal sample sizes per group whenever possible.
+* **Measure everything you can easily.** You never know what will turn out to be important.
+* **Avoid sampling at regular intervals** if a pattern in the environment could line up with them, and don't repeat sampling in the same sequence every time.
+* **Choosing the nearest individual to a random point is biased** toward individuals at the edges of clumps.
+* **Graph your data before testing** it, and look at the residuals afterward.

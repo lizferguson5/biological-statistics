@@ -1,0 +1,128 @@
+# Two-sample t-tests {#sec-ttest}
+
+::: {.source-note}
+**Unit 2 · Week 7**  
+**Adapted from** Dytham (2011), Chapter 7 “Do the observations from two groups differ?” (paired t-test, independent-samples t-test), pp. 92–96 and 103–111. [Open Dytham at p. 92]({{< var dytham-pdf >}}#page=110){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+paired samples · independent samples · paired t-test · independent-samples (Student's) t-test · Welch's t-test · Levene's test · pooled variance · one-tailed · two-tailed · power
+:::
+
+## Two groups: paired or independent?
+
+The single most important question before running a two-sample t-test is whether your two samples are **paired** or **independent**. They need different tests.
+
+| | **Paired (related) samples** | **Independent samples** |
+|---|---|---|
+| What it means | Each value in one group is naturally linked to one value in the other | No link between individual values in the two groups |
+| Typical designs | Before vs. after on the same individuals; left vs. right side of the same animal; twins; the same site on two dates | Two different groups of individuals: males vs. females, treated vs. control mice, two species |
+| Test | **Paired t-test** | **Independent-samples (two-sample) t-test** |
+| Non-parametric option | Wilcoxon signed-rank test | Mann–Whitney U test |
+
+: Paired vs. independent designs. {.table-sm}
+
+![Left: paired data, the same river stations measured on two days. The lines show each station's change. Right: independent data, two cultivars with different grains in each group, so there's nothing to join.](images/paired-vs-independent.png){#fig-paired}
+
+::: {.callout-tip}
+## Key idea
+Pairing removes individual-to-individual variation, so a paired test can detect a smaller effect with the same number of individuals. But you can only use it when the design truly pairs observations. Never "pair" independent samples just to get a smaller P-value.
+:::
+
+## The independent-samples t-test
+
+This is the "standard" t-test. If someone says "t-test" without qualification, they usually mean this one (also called **Student's t-test**, after the pen name of William Gosset, who developed it while working at the Guinness brewery).
+
+* **H₀:** The two populations have the same mean (μ₁ = μ₂).
+* **H₁:** The two population means differ (μ₁ ≠ μ₂).
+
+$$t = \frac{\bar{x}_1 - \bar{x}_2}{SE_{\text{difference}}}, \qquad df = n_1 + n_2 - 2$$
+
+Again, it's **signal ÷ noise**: the difference between the sample means divided by how much that difference would be expected to vary by chance.
+
+### Assumptions
+
+1. The response variable is **continuous**.
+2. Observations are **independent**, both within and between groups.
+3. Each group is **approximately normal**.
+4. The two groups have **similar variances**. Check this with **Levene's test** (H₀: equal variances; P < 0.05 is a warning sign).
+
+If the variances are clearly unequal, use **Welch's t-test**, which adjusts the degrees of freedom. Many statisticians now recommend Welch's version by default, because it performs well whether or not the variances are equal. If the data are clearly non-normal, use the **Mann–Whitney U test** (@sec-transform).
+
+::: {.callout-note}
+## Biology in action: grain mass in two cultivars
+A plant breeder weighs five grains from each of two experimental cultivars (to the nearest 0.1 mg).
+
+| Cultivar | Grain 1 | Grain 2 | Grain 3 | Grain 4 | Grain 5 | Mean |
+|---|---:|---:|---:|---:|---:|---:|
+| **Premier** | 24.5 | 23.4 | 22.1 | 25.3 | 23.4 | **23.74** |
+| **Super** | 26.4 | 27.0 | 25.2 | 25.8 | 27.1 | **26.30** |
+
+1. **Hypotheses.** H₀: the cultivars have the same mean grain mass. H₁: they differ.
+2. **Equal variances?** Levene's test: P = 0.41. No evidence of unequal variances.
+3. **Test.** t = −3.92, df = 8, **P = 0.0044**. (Welch's version gives P = 0.0058, the same conclusion.)
+4. **Size of the difference.** Super grains are 2.56 mg heavier on average (95% CI for the difference: 1.05 to 4.07 mg).
+
+> Super produced significantly heavier grains than Premier (26.30 vs. 23.74 mg; independent-samples t-test, t₈ = 3.92, P = 0.0044).
+
+The same data analyzed with a Mann–Whitney U test gives U = 1, P = 0.02. Like the t-test, it finds a significant difference.
+:::
+
+### Try it: signal vs. noise
+
+::: {.ix data-ix="two-sample"}
+:::
+
+## The paired t-test
+
+A paired t-test works on the **differences** within each pair. It calculates the difference for every pair, then asks whether the mean difference is zero. That makes it a one-sample t-test on the differences:
+
+$$t = \frac{\bar{d}}{s_d / \sqrt{n}}, \qquad df = n - 1 \text{ (where } n \text{ is the number of pairs)}$$
+
+* **H₀:** The mean difference is zero.
+* **H₁:** The mean difference is not zero.
+
+**Assumptions:** the *differences* are roughly normal, and the pairs are independent of each other.
+
+::: {.callout-note}
+## Biology in action: air quality before and after a power station
+Particulate matter (ppm) was measured at three sites before a power station was built and again after it was finished.
+
+| Site | Before | After | Difference |
+|:---:|---:|---:|---:|
+| 1 | 34.6 | 41.3 | 6.7 |
+| 2 | 38.2 | 39.6 | 1.4 |
+| 3 | 37.6 | 41.0 | 3.4 |
+| **Mean** | 36.8 | 40.6 | **3.83** |
+
+Mean difference = 3.83 ppm, SD of differences = 2.68, n = 3 pairs.
+t = 3.83 / (2.68 / √3) = **2.48**, df = 2, **P = 0.13**.
+
+**Not significant.** Particulates rose at every site, but with only three pairs the test has very little power: the t-distribution with 2 df has very fat tails. This is a classic **type II error risk**. The right conclusion isn't "the power station had no effect," but "we don't have enough data to tell." Dytham's point is that this study should have been planned with more sites (step 4 of the eight steps in @sec-basics).
+:::
+
+### The cost of ignoring pairing
+
+Running an independent t-test on paired data throws away the pairing, and usually the power. In the river-flow data shown in @fig-paired, flow differed a lot between stations but changed consistently between days. A paired t-test detects the drop in flow (t = 2.61, df = 6, P = 0.040). An independent test on the same numbers would treat the large station-to-station differences as noise and find nothing.
+
+## One-tailed vs. two-tailed tests
+
+Everything above uses **two-tailed** tests, which ask "is there a difference in *either* direction?" A **one-tailed** test only looks in one direction (for example, "fertilizer *increases* yield"). It's more powerful in that direction but completely blind to the other. Only use a one-tailed test if you decided on the direction *before* seeing the data **and** a result in the other direction would be biologically meaningless. When in doubt, use two tails.
+
+## Reporting a t-test
+
+A complete report gives:
+
+1. The **means** (and SD or 95% CI) of each group, or the mean difference for paired data.
+2. The **test** used (paired, independent/Student's, or Welch's).
+3. **t**, **df**, and **P**.
+4. A sentence stating the **biological** conclusion and the direction of the effect.
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Interactive app: Two-Sample t-Test Lab
+Sort designs into paired vs. independent, play with signal and noise, and work the lizard, tree frog, and blackbird examples with instant checking.
+
+[Open Two-Sample t-Test Lab ↗](https://lizferguson5.github.io/two-samples/){.btn .btn-sm .btn-outline-primary target="_blank"}
+:::

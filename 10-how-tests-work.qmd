@@ -1,0 +1,227 @@
+# How statistical tests work, and the one-sample t-test {#sec-mechanics}
+
+::: {.source-note}
+**Unit 2 · Week 6**  
+**Adapted from** Dytham (2011), Chapter 5 “The t-distribution,” p. 46, and the Glossary (critical value, degrees of freedom, one- and two-tailed tests), pp. 267–281. The mechanics and table-reading sections are new material; Dytham deliberately leaves calculations to software. [Open Dytham at p. 46]({{< var dytham-pdf >}}#page=64){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+test statistic · signal and noise · null distribution · critical value · critical region · degrees of freedom (df) · constraint · one-tailed · two-tailed · statistical table · z-test · one-sample t-test
+:::
+
+Dytham's book deliberately skips the mechanics of how tests work and leaves the calculations to software. Knowing what happens inside a test, though, makes it much easier to choose the right one, check its assumptions, and spot results that don't make sense. This chapter opens the box.
+
+## Every test follows the same recipe
+
+t-tests, ANOVA, chi-square, and correlation look different, but they all run on the same machinery:
+
+1. **State the hypotheses** (H₀ and H₁) and choose α, usually 0.05.
+2. **Choose the test** that fits your data and design (@sec-choose).
+3. **Calculate a test statistic** from the data. Almost every test statistic is a version of **signal ÷ noise**: how big the observed effect is, relative to how much it would vary by chance.
+4. **Compare the statistic with its null distribution**: the distribution the statistic would follow *if H₀ were true* (@sec-distributions). Either look up a critical value or calculate a P-value.
+5. **Conclude** in both statistical terms (reject or fail to reject H₀) and biological terms (what it means for the organisms).
+
+| Test | Test statistic | Signal | Noise | Null distribution | Degrees of freedom |
+|---|---|---|---|---|---|
+| z-test | z | x̄ − μ₀ | σ / √n (σ known) | Standard normal | — |
+| One-sample t-test | t | x̄ − μ₀ | s / √n | t | n − 1 |
+| Two-sample t-test | t | x̄₁ − x̄₂ | SE of the difference | t | n₁ + n₂ − 2 |
+| One-way ANOVA | F | Variance between groups | Variance within groups | F | k − 1 and N − k |
+| Chi-square | χ² | Observed − expected | Expected | χ² | categories − 1, or (r − 1)(c − 1) |
+| Pearson correlation | r (converted to t) | Covariation of x and y | Spread of x and y | t | n − 2 |
+
+: The mechanics behind the tests in this course. k = number of groups, N = total observations, r and c = rows and columns. {.table-sm}
+
+## Degrees of freedom
+
+**Degrees of freedom (df)** are one of the most confusing ideas in introductory statistics, partly because the name doesn't explain itself. Dytham mentions them mostly in passing. His glossary (p. 270) describes df as a number related to the sample size that accounts for the number of observations, the number of factor levels, and any manipulations, and notes that degrees of freedom are "lost" when values are constrained (for example, to add up to a total) or when data are compared with a distribution whose parameters were estimated from the same data. Here is the fuller story.
+
+### The core idea: values that are free to vary
+
+Degrees of freedom count **how many values in a calculation are free to vary** once certain quantities have been fixed.
+
+Suppose three seedlings have a mean height of 10 cm, so their heights must add up to 30 cm. You can pick the first height freely (say 8 cm). You can pick the second freely too (say 11 cm). But now the third has no freedom at all: it *must* be 30 − 8 − 11 = **11 cm**, or the mean wouldn't be 10. Three values, one constraint, so **2 degrees of freedom**.
+
+Every quantity you **estimate from the data** acts as a constraint like this, and each one uses up one degree of freedom. That gives a general rule that works for almost every test:
+
+> **df = (number of independent pieces of information) − (number of things estimated from them)**
+
+::: {.ix data-ix="df-demo"}
+:::
+
+### Why df matters
+
+Degrees of freedom tell you **which version of the null distribution to use**. The t, χ², and F distributions are each a whole *family* of curves, one for every df (@sec-distributions):
+
+* With **few** degrees of freedom, a test statistic is estimated from little information, so it bounces around a lot by chance. The null distribution has fatter tails, and you need a **more extreme** statistic to reach significance.
+* With **many** degrees of freedom, estimates are more reliable, the null distribution is narrower, and smaller effects can be detected.
+
+| df | Critical t (two-tailed, α = 0.05) | P for an observed t = 2.5 | Significant? |
+|:---:|:---:|:---:|:---:|
+| 3 | 3.182 | 0.088 | No |
+| 8 | 2.306 | 0.037 | Yes |
+| 20 | 2.086 | 0.021 | Yes |
+| 60 | 2.000 | 0.015 | Yes |
+
+: The same t = 2.5 can be significant or not, depending on the degrees of freedom. {.table-sm}
+
+That's why a test statistic is meaningless without its df, and why you must always **report df with every test**.
+
+### Why the variance divides by n − 1
+
+The standard deviation formula in @sec-describe divides by n − 1, not n. The deviations (xᵢ − x̄) are measured from the sample's *own* mean, which was estimated from the same data, and the deviations always add up to zero. So once you know n − 1 of them, the last one is fixed. Only n − 1 deviations carry independent information about the spread, so the variance is averaged over n − 1. (Dividing by n would systematically underestimate the true population variance.)
+
+## How to find the degrees of freedom for each test
+
+The same rule (pieces of information minus things estimated) gives the df for every test in this course. What counts as a "piece of information" changes from test to test, and that's where most mistakes happen.
+
+| Test | Degrees of freedom | What *n* (or k) counts | Why | Worked example from this text |
+|---|---|---|---|---|
+| **z-test** | none | — | σ is known, not estimated | — |
+| **One-sample t-test** | n − 1 | Individuals | One mean estimated | 12 adults' temperatures → **11** |
+| **Paired t-test** | n − 1 | **Pairs** (not measurements) | The test works on the n differences; one mean difference estimated | 3 sites measured before and after → **2** |
+| **Independent-samples (Student's) t-test** | n₁ + n₂ − 2 | Individuals in each group | Two means estimated, one per group | 5 Premier + 5 Super grains → **8** |
+| **Welch's t-test** | Calculated by a formula; usually not a whole number | Individuals in each group | Adjusts for unequal variances | Same grain data → **6.94** |
+| **One-way ANOVA** | Between groups: k − 1; within groups: N − k; total: N − 1 | k = groups, N = all observations | k group means estimated | 3 cultivars × 5 plants → **2** and **12** (total 14) |
+| **Kruskal–Wallis** | k − 1 | Groups | Compared with χ² | 3 cultivars → **2** |
+| **Pearson correlation** | n − 2 | **Pairs** of values | Two means (one for x, one for y) estimated | 6 penguin pairs → **4** |
+| **Simple linear regression** | Regression: 1; residual: n − 2; total: n − 1 | Data points | The line estimates two things: intercept and slope | 24 pH/uptake measurements → **1** and **22** |
+| **χ² goodness of fit** | k − 1 − (parameters estimated from the data) | **Categories**, not individuals | The expected counts must add up to the total | 4 sweet pea phenotypes → **3**; 5 lice categories with the Poisson mean estimated → **3** |
+| **χ² test of association** | (r − 1) × (c − 1) | **Rows and columns** of the table | Row and column totals are fixed | 2 flow types × 4 bed types → **3**; any 2 × 2 table → **1** |
+| **Mann–Whitney U, Wilcoxon, sign test, Fisher's exact** | none | — | Exact rank or count methods; report the sample sizes instead | U = 1 (n₁ = 5, n₂ = 5) |
+| **Tukey's HSD** | Within-groups df from the ANOVA, plus k | Groups and the ANOVA error df | Uses the ANOVA's estimate of within-group variance | k = 3, df = 12 (Table A7) |
+
+: How to find the degrees of freedom for each test in this course. {.table-sm}
+
+### Patterns worth remembering
+
+* **t-tests and correlation:** subtract one df for every **mean** you estimate. One sample: n − 1. Two groups: n₁ + n₂ − 2. Correlation and regression: n − 2, because x and y each need a mean (or, equivalently, the line needs an intercept and a slope).
+* **ANOVA has two df**, one for each variance in the F-ratio. The **between-groups** df goes with the top of the ratio (df₁, the columns of the F-table); the **within-groups** df goes with the bottom (df₂, the rows). They always add up to the total: (k − 1) + (N − k) = N − 1.
+* **Chi-square df depend on the number of categories, not the number of individuals.** Counting 100 or 10,000 sea stars in a 2 × 2 table gives the same df = 1. The sample size affects χ² itself, not its df.
+* **Rank-based and exact tests don't use df.** Report their sample sizes instead.
+
+::: {.callout-warning}
+## Common mistakes with degrees of freedom
+1. **Using n instead of n − 1** (or n − 2 for correlation and regression).
+2. **Counting measurements instead of pairs** in a paired t-test. Fifteen patients measured twice give 15 pairs and df = 14, not 29.
+3. **Counting individuals instead of categories** in a chi-square test. A goodness-of-fit test on 929 plants in 2 categories has df = 1.
+4. **Forgetting estimated parameters** in a goodness-of-fit test. If the expected values come from a mean estimated from your own data (as with the Poisson lice example), subtract one more df.
+5. **Swapping df₁ and df₂** when looking up F. Between-groups (k − 1) goes across the top; within-groups (N − k) goes down the side.
+6. **Using a df row that isn't in the table.** If your exact df isn't listed, use the next **smaller** df. It's the more conservative choice.
+:::
+
+### Reporting degrees of freedom
+
+Degrees of freedom are written as a subscript or in parentheses right after the test statistic:
+
+* t-tests: **t₁₁ = −4.05** or t(11) = −4.05
+* ANOVA: **F₂,₁₂ = 11.88** or F(2, 12) = 11.88 (between-groups df first)
+* Chi-square: **χ²₃ = 11.04** or χ²(3) = 11.04, or χ² = 11.04, df = 3
+* Correlation: **r = 0.88, df = 4** (or r(4) = 0.88)
+
+Including df lets a reader check your result against a table, and tells them how much information the test was based on.
+
+### Try it: practice finding df
+
+::: {.ix data-ix="df-practice"}
+:::
+
+## The null distribution and the critical value
+
+If H₀ is true, the test statistic still varies from study to study by chance, following its null distribution. Most of the time it lands near the middle; only rarely does it land far out in a tail.
+
+* The **critical value** is the cut-off that marks the most extreme α (e.g., 5%) of the null distribution.
+* The **critical region** (or rejection region) is everything beyond the critical value.
+* If your statistic lands in the critical region, a result that extreme would happen less than 5% of the time under H₀, so you **reject H₀**.
+
+The **P-value** is the same idea read the other way around: the area of the null distribution beyond your statistic. "Statistic beyond the critical value" and "P < α" always give the same decision.
+
+### One-tailed and two-tailed tests
+
+A **two-tailed** test splits α between both tails (2.5% in each when α = 0.05), because H₁ allows a difference in either direction. A **one-tailed** test puts all of α in one tail. It's only appropriate when H₁ is directional, the direction was decided *before* seeing the data, and a result in the other direction would be meaningless. χ² and F tests are naturally one-tailed (upper tail only) because large values are what count as evidence against H₀.
+
+### Try it: test statistic to P-value
+
+::: {.ix data-ix="test-mechanics"}
+:::
+
+## Reading a statistical table
+
+Before computers, every test ended with a table look-up, and doing one by hand is still the best way to see what a test does. The tables are in @sec-tables (collapsed, so you can try first).
+
+::: {.callout-note}
+## Worked example: looking up a t-value
+A one-sample t-test gives **t = −4.05 with df = 11** (the body-temperature example below).
+
+1. Open **Table A2** (critical values of t) and go to the row **df = 11**.
+2. The two-tailed critical values in that row are 2.201 (α = 0.05), 3.106 (α = 0.01), and 4.437 (α = 0.001).
+3. Ignore the sign for a two-tailed test: |t| = 4.05.
+4. 4.05 is bigger than 3.106 but smaller than 4.437.
+5. So **0.001 < P < 0.01**. That's significant at α = 0.05 (and even at 0.01). Software gives the exact value, P = 0.0019, which falls in that range.
+:::
+
+The same steps work for every table: find the row from the degrees of freedom, read across to the critical values, and see where your statistic falls. A χ² of 11.04 with df = 3 lies between 9.348 (α = 0.025) and 11.345 (α = 0.01) in Table A3, so 0.01 < P < 0.025. An F of 11.88 with df = (2, 12) is above the 6.93 in Table A5 (α = 0.01), so P < 0.01.
+
+::: {.callout-warning}
+## Common mistake
+Using the wrong df row, or the one-tailed column for a two-tailed test. Write down df and the number of tails *before* you open the table.
+:::
+
+## A first test: the z-test
+
+When the population standard deviation σ is already known (for example, from a large reference population), a sample mean can be compared with a reference value using a **z-test**:
+
+$$z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}$$
+
+The statistic is compared with the standard normal distribution (Table A1). In biology σ is rarely known, so we usually estimate it from the sample with s. That small change gives the t-test.
+
+## The one-sample t-test
+
+Now we can put the pieces together. A **one-sample t-test** compares the mean of one sample with a specific value that comes from theory, a standard, or earlier research.
+
+* **H₀:** The population mean equals the reference value (μ = μ₀).
+* **H₁:** The population mean does not equal the reference value (μ ≠ μ₀).
+
+The test statistic measures how far the sample mean is from the reference value, in units of standard error:
+
+$$t = \frac{\bar{x} - \mu_0}{SE} = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}, \qquad df = n - 1$$
+
+This is the same **signal ÷ noise** logic used in every t-test. The signal is the difference you see, and the noise is how much sample means bounce around by chance.
+
+**Assumptions:** the data are continuous, the observations are independent, and the data are roughly normal (or the sample is large enough for the central limit theorem to help).
+
+::: {.callout-note}
+## Biology in action: is normal body temperature really 37.0 °C?
+The "normal" human body temperature of 37.0 °C (98.6 °F) dates from the 1800s. Several modern studies suggest the average is a little lower. A class measures oral temperature in 12 healthy adults (illustrative data):
+
+36.6, 36.9, 36.8, 37.1, 36.7, 36.5, 36.9, 36.8, 37.0, 36.6, 36.9, 36.7 °C
+
+![Each dot is one person. The sample mean and its 95% confidence interval (black) sit entirely below the textbook value of 37.0 °C (orange).](images/one-sample-temps.png){#fig-onesample}
+
+1. **Hypotheses.** H₀: μ = 37.0 °C. H₁: μ ≠ 37.0 °C.
+2. **Check assumptions.** A Shapiro–Wilk test gives P = 0.92, and the dot plot looks symmetric. There's no evidence against normality.
+3. **Summary statistics.** x̄ = 36.79 °C, s = 0.178 °C, n = 12, so SE = 0.178 / √12 = 0.051 °C.
+4. **Test statistic.** t = (36.79 − 37.0) / 0.051 = **−4.05**, df = 11.
+5. **P-value.** From Table A2, |t| = 4.05 falls between the 0.01 and 0.001 critical values (3.106 and 4.437), so 0.001 < P < 0.01. Software gives the exact value: P = **0.0019**.
+6. **Conclusion.** P < 0.05, so we reject H₀. Mean body temperature in this sample was significantly lower than 37.0 °C.
+
+> Mean oral temperature (36.79 °C, 95% CI 36.68–36.90) was significantly lower than the textbook value of 37.0 °C (one-sample t-test, t₁₁ = −4.05, P = 0.0019).
+
+Notice that the 95% confidence interval doesn't include 37.0. That's no coincidence: a two-tailed test at α = 0.05 is significant exactly when the 95% CI excludes the reference value.
+:::
+
+::: {.callout-warning}
+## Common mistake
+Forgetting the **degrees of freedom**. A t-value only means something alongside its df, because the t-distribution changes shape with sample size. Always report t, df, and P together.
+:::
+
+If the data are clearly non-normal and the sample is small, the **Wilcoxon signed-rank test** can compare the sample *median* with a reference value instead (@sec-transform).
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Interactive app: Z, t & p-Values Lab
+Light up the 68–95–99.7 zones, compare Z and t as sample size changes, see what a p-value is, and simulate type I and II errors.
+
+[Open Z, t & p-Values Lab ↗](https://lizferguson5.github.io/z-t-p/){.btn .btn-sm .btn-outline-primary target="_blank"}
+:::

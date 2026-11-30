@@ -1,0 +1,74 @@
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - files/
+    - js/
+
+book:
+  title: "Statistics for Biologists"
+  subtitle: "A Companion Text for Biological Statistics Courses"
+  author: "Liz Ferguson"
+  description: "A plain-language companion text for Biological Statistics courses, adapted from Dytham (2011), Choosing and Using Statistics: A Biologist's Guide (3rd ed.)."
+  date: last-modified
+  date-format: "MMMM YYYY"
+  repo-url: https://github.com/lizferguson5/biological-statistics
+  repo-actions: [issue]
+  search: true
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - part: "Unit 1 · Descriptive statistics & the basics"
+      chapters:
+        - 01-intro-variable-types.qmd
+        - 02-descriptive-statistics.qmd
+        - 03-measurement-sampling.qmd
+        - 04-experimental-design.qmd
+        - 05-graphical-summaries.qmd
+    - part: "Unit 2 · Hypothesis testing & t-tests"
+      chapters:
+        - 06-probability.qmd
+        - 07-probability-distributions.qmd
+        - 08-sampling-distributions-ci.qmd
+        - 09-hypothesis-testing.qmd
+        - 10-how-tests-work.qmd
+        - 11-two-sample-t-tests.qmd
+    - part: "Unit 3 · Extending beyond t-tests"
+      chapters:
+        - 12-transformations-nonparametrics.qmd
+        - 13-one-way-anova.qmd
+        - 14-correlation.qmd
+        - 15-linear-regression.qmd
+    - part: "Unit 4 · Categorical data analysis"
+      chapters:
+        - 16-chi-square-gof.qmd
+        - 17-contingency-tables.qmd
+    - part: "Putting it together"
+      chapters:
+        - 18-choosing-a-test.qmd
+        - 19-reporting-and-beyond.qmd
+        - apps.qmd
+        - references.qmd
+  appendices:
+    - appendix-tables.qmd
+    - appendix-symbols.qmd
+    - appendix-assumptions.qmd
+    - glossary.qmd
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles.scss]
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    fig-cap-location: bottom
+    crossref:
+      chapters: true
+    callout-appearance: default
+    smooth-scroll: true
+    link-external-newwindow: true
+    include-after-body:
+      text: |
+        <script src="js/interactives.js"></script>

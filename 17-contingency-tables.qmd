@@ -1,0 +1,250 @@
+# Contingency tables {#sec-contingency}
+
+::: {.source-note}
+**Unit 4 · Week 13**  
+**Adapted from** Dytham (2011), Chapter 8 “Chi-square test of association,” “Cramér coefficient of association,” and “Phi coefficient of association,” pp. 199–209, plus new material on 2 × 2 tables. [Open Dytham at p. 199]({{< var dytham-pdf >}}#page=217){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+contingency table · cell · marginal totals · grand total · row percentages · 2 × 2 table · relative risk · odds · odds ratio · Pearson residual · phi coefficient (φ) · Cramér's V · Fisher's exact test
+:::
+
+## What is a contingency table?
+
+A **contingency table** (also called a *cross-tabulation*) organizes counts of individuals classified by **two categorical variables** at once. Each row is a category of one variable, each column is a category of the other, and each **cell** holds the number of individuals with that combination.
+
+The name comes from the question these tables answer: is the category an individual falls into for one variable *contingent on* (dependent on) its category for the other?
+
+| Field | Variable 1 | Variable 2 |
+|---|---|---|
+| Epidemiology | Vaccinated? (yes/no) | Infected? (yes/no) |
+| Marine ecology | Site temperature (warm/cool) | Sea star condition (wasting/healthy) |
+| Genetics | Genotype (AA/Aa/aa) | Disease status (case/control) |
+| Microbiology | Isolate source (hospital/community) | Antibiotic resistance (resistant/susceptible) |
+| Freshwater ecology | Flow (slow/fast) | Stream-bed type (4 categories) |
+
+## Anatomy of a contingency table
+
+::: {.callout-note}
+## Biology in action: sea star wasting disease
+Sea star wasting disease devastated populations along the Pacific coast, and warm water has been implicated in outbreaks. Suppose a survey examines 50 ochre sea stars at each of several warm and cool intertidal sites and records whether each animal shows signs of wasting. (Illustrative data.)
+
+| | **Wasting** | **Healthy** | **Row total** |
+|---|---:|---:|---:|
+| **Warm sites** | 18 | 32 | **50** |
+| **Cool sites** | 6 | 44 | **50** |
+| **Column total** | **24** | **76** | **100** |
+
+: A 2 × 2 contingency table. {.table-sm}
+:::
+
+* **Cells:** the four inner counts (18, 32, 6, 44). Each sea star is counted in exactly one cell.
+* **Marginal totals:** the row totals (50, 50) and column totals (24, 76), written in the table's "margins."
+* **Grand total:** all individuals (100).
+* **Size:** described as rows × columns. This is a **2 × 2** table. The stream example later in this chapter is a **2 × 4** table.
+
+### Building a table from raw data
+
+Field and clinical data usually start as a spreadsheet with **one row per individual**:
+
+| Sea star ID | Site temperature | Condition |
+|---|---|---|
+| 001 | Warm | Wasting |
+| 002 | Warm | Healthy |
+| 003 | Cool | Healthy |
+| … | … | … |
+
+Counting how many individuals fall in each combination turns this list into the contingency table. (Statistical software does this with a "cross-tabs" or "contingency table" command.)
+
+### Layout conventions
+
+* Put the **explanatory variable** (the one you think might influence the other, here site temperature) in the **rows**, and the **outcome** (condition) in the **columns**.
+* Always include the marginal totals.
+* Report **counts**, not just percentages.
+
+## Reading a contingency table: use proportions
+
+Raw counts can mislead when the groups are different sizes. Compare groups using **row percentages**: each cell divided by its row total.
+
+| | Wasting | Healthy | Total |
+|---|---:|---:|---:|
+| **Warm sites** | 18/50 = **36%** | 64% | 100% |
+| **Cool sites** | 6/50 = **12%** | 88% | 100% |
+
+![Row percentages show the comparison at a glance: wasting was three times as common at warm sites.](images/seastar-proportions.png){#fig-seastar}
+
+Wasting is **3 times** as common at warm sites. Is that difference bigger than chance alone would produce?
+
+## The chi-square test of association
+
+When each individual is classified by **two** categorical variables, the counts form a contingency table. The **chi-square test of association** (also called a *test of independence*) asks whether the two variables are related.
+
+* **H₀:** The two variables are independent. Knowing an individual's category for one variable tells you nothing about its category for the other.
+* **H₁:** The variables are associated. Some combinations occur more often than chance would predict.
+
+### Worked example: streams, flow, and stream beds
+
+::: {.callout-note}
+## Biology in action
+Students studying aquatic invertebrates surveyed 50 randomly chosen stream sections. They scored each one for **flow** (slow or fast) and **stream-bed type** (weed-choked, some weeds, shingle, or silt).
+
+| | Weed-choked | Some weeds | Shingle | Silt | **Row total** |
+|---|---:|---:|---:|---:|---:|
+| **Slow** | 10 | 8 | 2 | 7 | **27** |
+| **Fast** | 2 | 6 | 10 | 5 | **23** |
+| **Column total** | **12** | **14** | **12** | **12** | **50** |
+
+: Observed counts of stream sections. {.table-sm}
+:::
+
+**Step 1: Calculate expected counts.** If flow and bed type were independent, each cell's expected count is:
+
+$$E = \frac{\text{row total} \times \text{column total}}{\text{grand total}}$$
+
+For slow, weed-choked: E = 27 × 12 ÷ 50 = **6.48**.
+
+| | Weed-choked | Some weeds | Shingle | Silt |
+|---|---:|---:|---:|---:|
+| **Slow** | 6.48 | 7.56 | 6.48 | 6.48 |
+| **Fast** | 5.52 | 6.44 | 5.52 | 5.52 |
+
+: Expected counts if flow and stream bed were independent. {.table-sm}
+
+![Observed vs. expected counts for each flow category. The biggest mismatches are in the shingle and weed-choked columns.](images/stream-obs-exp.png){#fig-stream}
+
+**Step 2: Check the expected-count rules** (see below). All expected counts here are above 5, so the test is valid.
+
+**Step 3: Calculate χ²** by summing (O − E)² / E over all 8 cells: **χ² = 11.04**.
+
+**Step 4: Degrees of freedom** = (rows − 1) × (columns − 1) = (2 − 1) × (4 − 1) = **3**.
+
+**Step 5: Get the P-value.** With χ² = 11.04 and df = 3, **P = 0.012**.
+
+**Conclusion:** P < 0.05, so we reject H₀. Flow and stream-bed type are associated.
+
+> A chi-square test of association showed that stream-bed type was associated with flow (χ² = 11.04, df = 3, P = 0.012).
+
+The test itself doesn't tell you *which* combinations drive the association. Comparing observed and expected counts does: shingle beds are far more common in fast streams than expected (10 vs. 5.5), and weed-choked beds are more common in slow streams (10 vs. 6.5). The residuals section below shows how to pinpoint these.
+
+## Testing a 2 × 2 table
+
+### Chi-square test
+
+Back to the sea stars. The same chi-square test of association works for a 2 × 2 table.
+
+**Expected counts** (if temperature and condition were independent): row total × column total ÷ grand total.
+
+| | Wasting | Healthy |
+|---|---:|---:|
+| **Warm** | 50 × 24 / 100 = 12 | 38 |
+| **Cool** | 12 | 38 |
+
+All expected counts are above 5, so the test is valid.
+
+χ² = 7.89, df = (2 − 1) × (2 − 1) = 1, **P = 0.005**.
+
+> Sea star wasting was significantly associated with site temperature (χ² = 7.89, df = 1, P = 0.005).
+
+::: {.callout-tip}
+## Key idea
+For **2 × 2 tables**, many programs apply **Yates' continuity correction** automatically. It makes the test more conservative (here χ² = 6.63, P = 0.010). Either version is acceptable; just report which one you used.
+:::
+
+### Fisher's exact test: for small samples
+
+When expected counts are too small for chi-square (any below 1, or more than 20% below 5), use **Fisher's exact test**. It calculates the P-value exactly instead of relying on the chi-square approximation. It's most often used for 2 × 2 tables.
+
+::: {.callout-note}
+## Biology in action: antibiotic resistance
+A microbiology lab tested *Staphylococcus aureus* isolates for methicillin resistance. (Illustrative data.)
+
+| | Resistant | Susceptible | Total |
+|---|---:|---:|---:|
+| **Hospital isolates** | 7 | 3 | 10 |
+| **Community isolates** | 2 | 10 | 12 |
+| **Total** | 9 | 13 | 22 |
+
+The expected count for "hospital, resistant" is 10 × 9 ÷ 22 = 4.1, and for "community, resistant" it's 4.9. Half of the expected counts are below 5, so chi-square isn't appropriate.
+
+**Fisher's exact test: P = 0.027.** Resistance is significantly more common in hospital isolates (70% vs. 17%).
+:::
+
+### Try it: 2 × 2 calculator
+
+::: {.ix data-ix="contingency"}
+:::
+
+## How strong is the association?
+
+A small P-value tells you an association probably exists, not how **strong** it is. As with correlation, a huge sample can make a trivial association significant. Several measures describe the strength.
+
+### Relative risk and odds ratio (2 × 2 tables)
+
+These are the standard measures in medicine and epidemiology.
+
+**Relative risk (RR)** compares the *probability* (risk) of the outcome in two groups:
+
+$$RR = \frac{\text{risk in group 1}}{\text{risk in group 2}} = \frac{18/50}{6/50} = \frac{0.36}{0.12} = 3.0$$
+
+Sea stars at warm sites were **3 times as likely** to show wasting.
+
+**Odds ratio (OR)** compares the *odds* of the outcome. Odds = (number with the outcome) ÷ (number without it).
+
+* Odds of wasting at warm sites = 18/32 = 0.56
+* Odds of wasting at cool sites = 6/44 = 0.14
+
+$$OR = \frac{18/32}{6/44} = \frac{18 \times 44}{32 \times 6} = 4.1$$
+
+The odds of wasting were about **4 times higher** at warm sites.
+
+| Value of RR or OR | Meaning |
+|---|---|
+| = 1 | No association |
+| > 1 | Outcome more likely in group 1 |
+| < 1 | Outcome less likely in group 1 (a "protective" association, as with a vaccine) |
+
+::: {.callout-warning}
+## Common mistake
+**Odds are not the same as probability.** A risk of 0.36 means 36 in 100. Odds of 0.56 mean 18 *with* the outcome for every 32 *without*. When an outcome is rare, RR and OR are similar. When it's common, the OR is further from 1 than the RR. Always say which one you report.
+:::
+
+### Phi (φ) and Cramér's V
+
+These measures scale association from **0 (none) to 1 (perfect)**, regardless of sample size, so they can be compared across studies.
+
+* **Phi (φ)** is for 2 × 2 tables: φ = √(χ² / n). For the sea stars, φ = √(7.89 / 100) = **0.28**.
+* **Cramér's V** generalizes phi to larger tables. (For a 2 × 2 table, V = φ.) For the stream data above, V = **0.47**.
+
+Rough guide: about 0.1 is weak, about 0.3 is moderate, and 0.5 or more is strong.
+
+## Where is the association? Pearson residuals
+
+In a table larger than 2 × 2, a significant chi-square tells you *some* cells differ from expectation, but not which ones. **Pearson residuals** show each cell's contribution:
+
+$$\text{residual} = \frac{O - E}{\sqrt{E}}$$
+
+* **Positive** residual: more individuals than expected.
+* **Negative** residual: fewer than expected.
+* As a rough guide, residuals beyond about **±2** mark the cells that contribute most.
+
+![Pearson residuals for the stream survey. Shingle beds are much more common than expected in fast streams (+1.91) and rarer in slow ones (−1.76). Weed-choked beds show the reverse. "Some weeds" and "silt" sit close to expectation.](images/stream-residuals.png){#fig-stream-resid}
+
+The biology makes sense: fast water carries away fine sediment and uproots plants, leaving shingle. Slow water lets silt settle and weeds grow.
+
+## Reporting a contingency analysis
+
+A complete report includes:
+
+1. The **table of counts** with marginal totals.
+2. **Row percentages** (or a figure like @fig-seastar).
+3. The **test** used (chi-square, with or without Yates' correction, or Fisher's exact), with χ², df, and P.
+4. A **measure of strength** (RR, OR, φ, or Cramér's V).
+5. A **biological interpretation**: which combinations are over- or under-represented, and why that might be.
+
+> Wasting disease was more prevalent at warm sites (36%) than at cool sites (12%; χ² = 7.89, df = 1, P = 0.005). Sea stars at warm sites were three times as likely to show wasting (relative risk = 3.0).
+
+## Association is not causation
+
+As with correlation, a significant association doesn't prove that one variable *causes* the other. Warm sites might differ from cool sites in other ways too: wave exposure, sea star density, or pathogen load. A designed experiment (for example, holding sea stars at controlled temperatures in the lab) is needed to test cause and effect.

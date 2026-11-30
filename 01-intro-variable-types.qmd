@@ -1,0 +1,170 @@
+# Course introduction: summarizing data and variable types {#sec-basics}
+
+::: {.source-note}
+**Unit 1 · Week 1**  
+**Adapted from** Dytham (2011), Chapter 1 “Eight steps to successful data analysis,” Chapter 2 “The basics,” and Chapter 5 “What is a variable?”, pp. 1–6 and 32–36. [Open Dytham at p. 1]({{< var dytham-pdf >}}#page=19){target="_blank"}
+:::
+
+::: {.key-terms}
+Key terms
+
+observation · population · sample · variable · categorical (attribute) · discrete · continuous · ranked · nominal · ordinal · interval · ratio · derived variable · flat file (tidy data) · parametric · non-parametric · descriptive statistics · test of difference · test of relationship
+:::
+
+## Why statistics belongs at the *start* of a project
+
+Most students meet statistics at the end of a project: the data are collected, the deadline is close, and now it is time to "run the stats." Dytham's main message is that this is backwards. The statistical test you will use should be chosen **before** you collect a single data point, because the design of your study decides which tests are possible.
+
+A small change in design can be the difference between a powerful test and a weak one. Imagine measuring the same 20 lizards before and after a heat treatment (a *paired* design) versus measuring 20 different lizards in each condition. The paired design removes the lizard-to-lizard differences and can detect a much smaller effect. If you realize that after collecting the data, it is too late.
+
+## The eight steps
+
+Dytham lays out a simple cycle that builds statistics into the whole investigation:
+
+```{mermaid}
+%%| fig-cap: "The eight-step cycle. Statistics enter at step 4, before any real data are collected. Problems found with dummy data send you back to redesign."
+flowchart TD
+    A["1. Decide what you are<br/>interested in"] --> B["2. Write your hypothesis<br/>(and null hypothesis)"]
+    B --> C["3. Design the experiment<br/>or sampling plan"]
+    C --> D["4. Make up dummy data<br/>(what you expect to see)"]
+    D --> E["5. Choose the test<br/>(see Chapter 18)"]
+    E --> F["6. Run the test<br/>on the dummy data"]
+    F --> G{"7. Any problems?"}
+    G -- "Yes" --> C
+    G -- "No" --> H["8. Collect real data,<br/>run the test, report"]
+    H -. "new question" .-> B
+```
+
+**Step 4 is the one people skip, and it is the most useful.** *Dummy data* are made-up numbers that look like what you expect to collect. Writing them down forces you to answer practical questions: How many groups? How many individuals per group? What units? Is the response a count, a measurement, or a category? Running your chosen test on dummy data often exposes a flaw (too few replicates, a confounded design, a variable you forgot) while it is still cheap to fix.
+
+::: {.callout-note}
+## Biology in action
+A student plans to compare the number of bacterial colonies on agar plates exposed to three disinfectants. While writing dummy data she realizes she only has enough plates for two replicates per disinfectant. That is far too few to detect anything but a huge difference. She redesigns to test two disinfectants with six plates each, plus a control, *before* ordering supplies.
+:::
+
+## What statistics are for
+
+In biology we usually care about groups: a species, a population of cells, a herd, all patients with a disease. It is almost never possible to measure every member, so we measure a **sample** and use it to make statements about the whole **population**.
+
+Say you want to know whether pike in two lakes differ in mean length. If you could catch every pike, you would just compare the two means. In reality you catch 20 fish from each lake, and the sample means will differ a little from the true lake means just by chance. Statistics is the toolkit for deciding whether the difference you see in your samples reflects a real difference between the lakes.
+
+## Types of statistics
+
+**Descriptive statistics** summarize the data you actually have: where the data are centered (mean, median) and how variable they are. These come first in any analysis (@sec-describe).
+
+Tests are often split into two families:
+
+| | **Parametric** | **Non-parametric** |
+|---|---|---|
+| Assumption | Data follow a known distribution (usually normal) | Few or no assumptions about the distribution |
+| How they work | Use the actual values | Usually convert values to **ranks** |
+| Power | More powerful *when assumptions are met* | Somewhat less powerful, but "safer" |
+| Examples | t-test, ANOVA, Pearson correlation | Mann–Whitney U, Kruskal–Wallis, Spearman correlation |
+
+Parametric tests are preferred when their assumptions hold, because they are better at detecting real effects. Non-parametric tests are the safer choice when you can't be confident that the assumptions hold (@sec-transform).
+
+## What is a variable?
+
+A **variable** is the property you measure. Choosing a good one is part science, part art.
+
+::: {.callout-note}
+## Biology in action
+You're studying a scale insect on two strains of citrus tree. A simple variable is *number of insects per leaf*. But if one strain has bigger leaves, *insects per cm² of leaf* is fairer. If insects grow larger on one strain, *mass of insects per cm²* might be better still. Each refinement is more informative but takes longer to measure, which means fewer data. Refine your variable only when the gain is worth the cost.
+:::
+
+## Types of variables
+
+```{mermaid}
+%%| fig-cap: "Types of variables. The type of variable you record determines which summaries and tests are appropriate."
+flowchart TD
+    V["Variable"] --> M["Measurement<br/>(numbers with real meaning)"]
+    V --> R["Ranked<br/>(order only)"]
+    V --> C["Categorical / attribute<br/>(labels, no order)"]
+    M --> CO["Continuous<br/>length, mass, concentration"]
+    M --> DI["Discrete<br/>eggs per nest, cells per field"]
+    R --> R1["health score 1–6,<br/>dominance rank"]
+    C --> C1["species, blood group,<br/>infected / not"]
+```
+
+### Measurement variables
+
+**Continuous variables** can, in theory, take any value between two points: lengths, masses, areas, concentrations, times. In practice your instrument limits the number of possible values.
+
+**Discrete variables** can take only certain values, usually whole numbers: the number of live pups in a mouse litter, the number of eggs in a clutch. Questionnaire scales (1 = strongly disagree … 5 = strongly agree) are also discrete.
+
+The line between the two blurs in practice:
+
+* **Discrete that acts continuous:** the number of red blood cells in 1 mL of blood is technically a whole number, but there are so many possible values that it behaves like a continuous variable.
+* **Continuous that acts discrete:** poppy seed diameter is continuous, but measured to the nearest 0.05 mm there may be only a handful of possible values.
+
+### Ranked variables
+
+When only the *order* matters, the variable is **ranked**. You might rank six potted seedlings from healthiest (1) to least healthy (6) by eye. A ranked scale doesn't assume the gap between ranks 1 and 2 is the same as between 3 and 4.
+
+### Categorical (attribute) variables
+
+**Categorical** (also called *nominal* or *attribute*) variables put observations into a few unordered categories: flower color (red, blue, yellow), sex, infected / not infected, genotype. @sec-chisq and @sec-contingency cover how to analyze them.
+
+### Levels of measurement: nominal, ordinal, interval, and ratio
+
+Another widely used way to classify variables (and the one most statistical software uses) is by **level of measurement**. Each level adds a property to the one before it:
+
+| Level | What you can do with the values | Biology examples | Dytham's term |
+|---|---|---|---|
+| **Nominal** | Name categories (=, ≠) | Species, blood group, sex, infected / not infected | Categorical (attribute) |
+| **Ordinal** | Name and **order** (<, >) | Disease severity (mild, moderate, severe), dominance rank, Likert scores | Ranked |
+| **Interval** | Order, and **differences** are meaningful (+, −), but zero is arbitrary | Temperature in °C or °F; calendar date | Measurement |
+| **Ratio** | All of the above, and a **true zero** so ratios make sense (×, ÷) | Mass, length, heart rate, cell count, temperature in kelvin | Measurement |
+
+: Levels of measurement. {.table-sm}
+
+The test for **ratio vs. interval**: does "twice as much" make sense? A 20 g mouse is twice as heavy as a 10 g mouse (ratio), but 20 °C is not "twice as hot" as 10 °C, because 0 °C isn't "no heat" (interval).
+
+Interval and ratio variables can each be **discrete or continuous**. Counts (eggs per nest) are discrete ratio data: they have a true zero, but only whole numbers are possible. Most measurements (length, mass) are continuous ratio data.
+
+::: {.callout-tip}
+## Key idea
+The level of measurement decides which summaries are meaningful. You can calculate a mode for nominal data, a median for ordinal data, and a mean and standard deviation only for interval or ratio data.
+:::
+
+### Derived variables
+
+**Derived variables** are calculated from other variables: ratios, percentages, rates, indices (such as body mass index or heart-weight-to-body-weight ratio). Be careful with them:
+
+* **They compound measurement error.** If two measurements are each rounded to 0.1, their ratio can have a larger relative error than either one alone. In Dytham's example, 1.2 ÷ 1.8 could really be anything from 0.622 to 0.714, an uncertainty of about 7%.
+* **They hide sample size.** 5/10 and 500/1000 are both 0.5, but the second is far more reliable.
+* **Percentages behave oddly.** They are trapped between 0 and 100% and often have flat or lopsided distributions. See @sec-transform for ways to handle them.
+
+## Organizing data for analysis
+
+Almost every statistics program, including jamovi, R, and Excel, expects data in the same simple layout, often called a **flat file** or **tidy data**:
+
+* **Each row is one observational unit** (one fish, one patient, one quadrat, one plate).
+* **Each column is one variable** (species, sex, length, treatment).
+* **Each cell holds one value.** No merged cells, no notes typed into data cells, no color-coding that carries information.
+* **The first row holds short, clear column names** without spaces or symbols (e.g., `wing_mm`, not `Wing length (mm)!`).
+
+::: {.callout-note}
+## Biology in action: the same data, two layouts
+A messy lab notebook might have one column per treatment ("Control," "Low dose," "High dose") with tumor volumes underneath. A flat file has one row per mouse with two columns: `treatment` (the factor variable) and `tumor_mm3` (the response variable). The flat layout scales to any number of groups and is what every test expects. Dytham gives similar advice: enter data in a spreadsheet first, then move it into the statistics package, and code categories consistently (for example, alphabetically).
+:::
+
+## Four kinds of statistics
+
+Dytham divides statistics into four families, based on the kind of question being asked.
+
+**1. Descriptive statistics.** Summaries of a data set: where the data are centered (mean, median) and how spread out they are (standard deviation). These are simple but essential (@sec-describe).
+
+**2. Tests of difference.** "Is this group different from that group?" Examples: t-tests, ANOVA, chi-square goodness of fit. These extend from two groups, to many groups, to **factorial** designs with two or more factors at once. For example, patients could be grouped by sex *and* by whether they received a drug. Factorial designs can reveal **interactions**, such as a drug that works in one sex but not the other, which you would never see by studying one factor at a time.
+
+**3. Tests of relationship.** "Is A associated with B?" For example, *is salt intake related to blood pressure?* These come in two forms:
+
+* **Correlation** measures how closely two variables vary together. It does *not* imply cause and effect (@sec-correlation).
+* **Regression** fits a line so one variable can be predicted from the other. It assumes one variable is a *response* to the other (@sec-regression).
+
+**4. Data exploration.** With very large data sets, you may not start with a hypothesis at all. A fish biologist with dozens of fin measurements from many species and sites might use multivariate methods to find natural groupings, which then suggest hypotheses worth testing. These methods are beyond this course.
+
+::: {.callout-tip}
+## Key idea
+Before choosing any test, ask: *Am I describing data, testing for a difference, or testing for a relationship?* That one question eliminates most of the wrong choices.
+:::

@@ -1,0 +1,79 @@
+# Symbols and notation {#sec-symbols}
+
+::: {.source-note}
+**Adapted from** Dytham (2011), “Symbols and letters used in statistics,” pp. 264–266. [Open Dytham at p. 264]({{< var dytham-pdf >}}#page=282){target="_blank"}
+:::
+
+Greek letters usually stand for the **true population values** (parameters), which we can rarely measure. The matching Roman letters stand for the **sample estimates** (statistics) we calculate from data. For example, μ is the true mean and x̄ is the sample mean that estimates it.
+
+## Greek letters
+
+| Symbol | Name | Meaning |
+|:---:|---|---|
+| α | alpha | Significance level, the type I error rate (usually 0.05) |
+| β | beta | Type II error rate; also the true regression slope (estimated by b) |
+| 1 − β | | Power |
+| χ² | chi-square | The chi-square distribution and test statistic (sample value sometimes written X²) |
+| γ₁, γ₂ | gamma | True skewness and kurtosis (estimated by g₁, g₂) |
+| δ | delta | A difference or change; often the true effect size |
+| λ | lambda | The mean (and variance) of a Poisson distribution |
+| μ | mu | Population mean |
+| π | pi | The constant 3.14159…; sometimes a population proportion |
+| ρ | rho | Population correlation (estimated by r); also Spearman's correlation |
+| σ | sigma | Population standard deviation |
+| σ² | sigma squared | Population variance |
+| Σ | capital sigma | "Add up" everything that follows |
+| τ | tau | Kendall's rank correlation |
+| η² | eta squared | Proportion of variance explained in ANOVA |
+
+: Greek letters. {.table-sm}
+
+## Roman letters and abbreviations
+
+| Symbol | Meaning |
+|:---:|---|
+| n, N | Sample size (n); sometimes N for the total or the population size |
+| x̄ ("x-bar"), m | Sample mean |
+| s, SD | Sample standard deviation |
+| s² | Sample variance |
+| SE, SEM | Standard error (of the mean) |
+| CI | Confidence interval |
+| CV | Coefficient of variation |
+| df, d.f. | Degrees of freedom |
+| H₀, H₁ (Hₐ) | Null and alternative hypotheses |
+| P, p | Probability; the P-value. Also p for a binomial probability |
+| p̂ | Sample proportion |
+| z | Standard normal value (z-score) |
+| t | t-test statistic |
+| F | F-ratio (ANOVA) |
+| U | Mann–Whitney test statistic |
+| H | Kruskal–Wallis test statistic |
+| r, r² | Pearson correlation; coefficient of determination |
+| rₛ | Spearman rank correlation |
+| a, b | Regression intercept and slope |
+| SS, MS | Sum of squares; mean square (SS ÷ df) |
+| O, E | Observed and expected counts (chi-square) |
+| q | Studentized range statistic (Tukey's test) |
+| d | Cohen's d effect size |
+| xᵢ | The i-th observation |
+| e | The constant 2.718…, base of natural logarithms (ln) |
+
+: Roman letters and abbreviations. {.table-sm}
+
+## Other symbols
+
+| Symbol | Meaning |
+|:---:|---|
+| ≠ | Is not equal to |
+| ≈ | Is approximately equal to |
+| < , > | Is less than, is greater than (the symbol points to the smaller value) |
+| ≤ , ≥ | Is less than or equal to, greater than or equal to |
+| ± | Plus or minus (5 ± 2 means 3 to 7) |
+| \|x\| | Absolute value (\|−6\| = 6) |
+| √ | Square root |
+| ! | Factorial (4! = 4 × 3 × 2 × 1 = 24) |
+| ~ | "Is distributed as" (X ~ N(μ, σ²)); in R, separates response from predictors |
+| ∞ | Infinity; used in tables for very large df |
+| \*, \*\*, \*\*\* | Significant at P < 0.05, < 0.01, < 0.001 |
+
+: Other symbols. {.table-sm}

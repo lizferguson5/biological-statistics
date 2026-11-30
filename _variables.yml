@@ -1,0 +1,5 @@
+# Edit these once and every chapter updates.
+# dytham-pdf: where students find the full Dytham text. Use a relative path to a
+# file in /files, or (recommended if the repo is public) a Canvas link.
+dytham-pdf: "files/Dytham_2011_Choosing_and_Using_Statistics.pdf"
+course: "Biological Statistics"
