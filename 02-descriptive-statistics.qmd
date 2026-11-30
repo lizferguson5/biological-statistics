@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 1 · Week 2**  
-**Adapted from** Dytham (2011), Chapter 6 “Descriptive and presentational techniques” (measures of location and dispersion) and Chapter 5 “Non-parametric ‘distributions’,” pp. 47–62. [Open Dytham at p. 47]({{< var dytham-pdf >}}#page=65){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 6 “Descriptive and presentational techniques” (measures of location and dispersion) and Chapter 5 “Non-parametric ‘distributions’,” pp. 47–62.
 :::
 
 ::: {.key-terms}

@@ -1,7 +1,7 @@
 # Assumptions of the tests {#sec-assumptions}
 
 ::: {.source-note}
-**Adapted from** Dytham (2011), “Assumptions of the tests” and “What if the assumptions are violated?”, pp. 282–284. [Open Dytham at p. 282]({{< var dytham-pdf >}}#page=300){target="_blank"}
+**Adapted from** Dytham (2011), “Assumptions of the tests” and “What if the assumptions are violated?”, pp. 282–284.
 :::
 
 Every statistical test makes assumptions about the data. If they're violated, the P-value can be misleading, so treat the result with caution, especially when P falls between about 0.01 and 0.1. This table covers the tests in this course.

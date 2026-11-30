@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 2 · Week 5**  
-**Adapted from** Dytham (2011), Chapter 5 “Statistics, variables and distributions,” pp. 32–33 and 36–39. Probability rules are new material. [Open Dytham at p. 32]({{< var dytham-pdf >}}#page=50){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 5 “Statistics, variables and distributions,” pp. 32–33 and 36–39. Probability rules are new material.
 :::
 
 ::: {.key-terms}

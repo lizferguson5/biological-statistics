@@ -2,7 +2,6 @@ project:
   type: book
   output-dir: docs
   resources:
-    - files/
     - js/
 
 book:
@@ -16,6 +15,8 @@ book:
   repo-actions: [issue]
   search: true
   page-navigation: true
+  page-footer:
+    center: "Text © 2026 Elizabeth Ferguson, adapted from Dytham (2011) © Wiley-Blackwell · Code: [MIT License](https://github.com/lizferguson5/biological-statistics/blob/main/LICENSE)"
   chapters:
     - index.qmd
     - part: "Unit 1 · Descriptive statistics & the basics"

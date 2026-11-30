@@ -1,7 +1,7 @@
 # Symbols and notation {#sec-symbols}
 
 ::: {.source-note}
-**Adapted from** Dytham (2011), “Symbols and letters used in statistics,” pp. 264–266. [Open Dytham at p. 264]({{< var dytham-pdf >}}#page=282){target="_blank"}
+**Adapted from** Dytham (2011), “Symbols and letters used in statistics,” pp. 264–266.
 :::
 
 Greek letters usually stand for the **true population values** (parameters), which we can rarely measure. The matching Roman letters stand for the **sample estimates** (statistics) we calculate from data. For example, μ is the true mean and x̄ is the sample mean that estimates it.

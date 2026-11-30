@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 3 · Week 9**  
-**Adapted from** Dytham (2011), Chapter 5 “Transformations,” and Chapter 7 “Wilcoxon signed ranks test,” “Mann–Whitney U,” and “Kruskal–Wallis test,” pp. 43–48, 96–99, 119–123, and 142–145. [Open Dytham at p. 43]({{< var dytham-pdf >}}#page=61){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 5 “Transformations,” and Chapter 7 “Wilcoxon signed ranks test,” “Mann–Whitney U,” and “Kruskal–Wallis test,” pp. 43–48, 96–99, 119–123, and 142–145.
 :::
 
 ::: {.key-terms}

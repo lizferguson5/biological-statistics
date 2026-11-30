@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 2 · Week 6**  
-**Adapted from** Dytham (2011), Chapter 2 “Hypothesis testing” and Chapter 4 “Hypothesis testing,” pp. 2–3 and 23–25. The research-question pattern, effect size, and power sections are new material. [Open Dytham at p. 23]({{< var dytham-pdf >}}#page=41){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 2 “Hypothesis testing” and Chapter 4 “Hypothesis testing,” pp. 2–3 and 23–25. The research-question pattern, effect size, and power sections are new material.
 :::
 
 ::: {.key-terms}

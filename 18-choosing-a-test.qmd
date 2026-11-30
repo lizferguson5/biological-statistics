@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Putting it together**  
-**Adapted from** Dytham (2011), Chapter 3 “Choosing a test: a key,” pp. 7–22. Dytham's full key covers many more tests (including multivariate methods). This version keeps the branches used in introductory biological statistics. [Open Dytham at p. 7]({{< var dytham-pdf >}}#page=25){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 3 “Choosing a test: a key,” pp. 7–22. Dytham's full key covers many more tests (including multivariate methods). This version keeps the branches used in introductory biological statistics.
 :::
 
 ## Choosing a test is a skill, not a formula

@@ -7,9 +7,8 @@ The structure, many of the examples, and the core advice in this text are adapte
 
 > **Dytham, C. (2011). *Choosing and Using Statistics: A Biologist's Guide* (3rd ed.). Wiley-Blackwell. ISBN 978-1-4051-9839-4.**
 
-The original text has been rewritten in plainer language, software instructions have been removed, and new explanations, figures, interactive figures, examples, and chapters have been added. Every chapter opens with a note naming the Dytham chapter and pages it draws on, with a link that opens the book at that page. All credit for the original material belongs to Calvin Dytham; any errors in the adaptation are mine.
+The original text has been rewritten in plainer language, software instructions have been removed, and new explanations, figures, interactive figures, examples, and chapters have been added. Every chapter opens with a note naming the Dytham chapter and pages it draws on, so you can find the original material in your own copy of the book. All credit for the original material belongs to Calvin Dytham; any errors in the adaptation are mine.
 
-[Open the full Dytham text (PDF)]({{< var dytham-pdf >}}){.btn .btn-outline-primary target="_blank"}
 :::
 
 *Statistics for Biologists* is a companion text for **Biological Statistics** courses: introductory courses in statistics built around biological examples and experimental design. It is written for students majoring in the biological sciences, and it walks through the ideas in plain language, with plenty of pictures, interactive figures, and examples drawn from ecology, marine science, genetics, microbiology, physiology, and medicine.

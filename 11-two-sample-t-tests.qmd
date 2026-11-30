@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 2 · Week 7**  
-**Adapted from** Dytham (2011), Chapter 7 “Do the observations from two groups differ?” (paired t-test, independent-samples t-test), pp. 92–96 and 103–111. [Open Dytham at p. 92]({{< var dytham-pdf >}}#page=110){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 7 “Do the observations from two groups differ?” (paired t-test, independent-samples t-test), pp. 92–96 and 103–111.
 :::
 
 ::: {.key-terms}

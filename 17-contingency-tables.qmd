@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 4 · Week 13**  
-**Adapted from** Dytham (2011), Chapter 8 “Chi-square test of association,” “Cramér coefficient of association,” and “Phi coefficient of association,” pp. 199–209, plus new material on 2 × 2 tables. [Open Dytham at p. 199]({{< var dytham-pdf >}}#page=217){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 8 “Chi-square test of association,” “Cramér coefficient of association,” and “Phi coefficient of association,” pp. 199–209, plus new material on 2 × 2 tables.
 :::
 
 ::: {.key-terms}

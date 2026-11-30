@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 3 · Week 11**  
-**Adapted from** Dytham (2011), Chapter 8 “Regression” and “‘Standard’ linear regression,” pp. 219–226, with notes on fitted lines from Chapter 6, pp. 67–68. [Open Dytham at p. 219]({{< var dytham-pdf >}}#page=237){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 8 “Regression” and “‘Standard’ linear regression,” pp. 219–226, with notes on fitted lines from Chapter 6, pp. 67–68.
 :::
 
 ::: {.key-terms}

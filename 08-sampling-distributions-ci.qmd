@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 2 · Week 5**  
-**Adapted from** Dytham (2011), Chapter 5 “Sampling distributions and the ‘central limit theorem’” and “Confidence intervals,” pp. 41 and 46–47, and Chapter 6 “Standard error” and “Confidence intervals,” p. 56. [Open Dytham at p. 41]({{< var dytham-pdf >}}#page=59){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 5 “Sampling distributions and the ‘central limit theorem’” and “Confidence intervals,” pp. 41 and 46–47, and Chapter 6 “Standard error” and “Confidence intervals,” p. 56.
 :::
 
 ::: {.key-terms}

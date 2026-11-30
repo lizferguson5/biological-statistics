@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 3 · Week 11**  
-**Adapted from** Dytham (2011), Chapter 8 “Pearson's product-moment correlation,” “Spearman's rank-order correlation,” and “Kendall rank-order correlation,” pp. 209–219. [Open Dytham at p. 209]({{< var dytham-pdf >}}#page=227){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 8 “Pearson's product-moment correlation,” “Spearman's rank-order correlation,” and “Kendall rank-order correlation,” pp. 209–219.
 :::
 
 ::: {.key-terms}

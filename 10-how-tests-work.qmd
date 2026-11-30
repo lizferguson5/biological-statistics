@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 2 · Week 6**  
-**Adapted from** Dytham (2011), Chapter 5 “The t-distribution,” p. 46, and the Glossary (critical value, degrees of freedom, one- and two-tailed tests), pp. 267–281. The mechanics and table-reading sections are new material; Dytham deliberately leaves calculations to software. [Open Dytham at p. 46]({{< var dytham-pdf >}}#page=64){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 5 “The t-distribution,” p. 46, and the Glossary (critical value, degrees of freedom, one- and two-tailed tests), pp. 267–281. The mechanics and table-reading sections are new material; Dytham deliberately leaves calculations to software.
 :::
 
 ::: {.key-terms}

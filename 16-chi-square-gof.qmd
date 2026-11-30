@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 4 · Week 13**  
-**Adapted from** Dytham (2011), Chapter 7 “Chi-square test (χ²)” (goodness of fit), Chapter 5 binomial example, and the Chapter 3 key (couplets 26–28), pp. 75–86 and 37–39. [Open Dytham at p. 75]({{< var dytham-pdf >}}#page=93){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 7 “Chi-square test (χ²)” (goodness of fit), Chapter 5 binomial example, and the Chapter 3 key (couplets 26–28), pp. 75–86 and 37–39.
 :::
 
 ::: {.key-terms}

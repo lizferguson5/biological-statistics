@@ -21,7 +21,6 @@ Guide* (3rd ed.). Wiley-Blackwell. ISBN 978-1-4051-9839-4.
 | `glossary.qmd`, `references.qmd` | Glossary and chapter-to-Dytham page map |
 | `images/` | All figures (PNG) |
 | `scripts/make_figures.py` | Regenerates every figure (Python: numpy, scipy, matplotlib) |
-| `files/` | The full Dytham PDF (linked from every chapter, with page-level links) |
 | `.github/workflows/publish.yml` | Builds and publishes the site on every push |
 
 ## Publish on GitHub Pages
@@ -45,12 +44,11 @@ quarto render       # build the site into docs/
 To change a figure, edit `scripts/make_figures.py` and run
 `python scripts/make_figures.py`.
 
-## The full Dytham text
+## Citing Dytham
 
-The PDF is in `files/` and every chapter links to the exact page it draws on
-(`…pdf#page=N`, where PDF page = book page + 18). The textbook is copyrighted.
-If the repository is public and you'd rather not host the PDF there, point
-`dytham-pdf` in `_variables.yml` at your Canvas copy and delete the file.
+Every chapter cites the Dytham chapter and page numbers it draws on, as plain text.
+The book itself is not included in this repository (it is copyrighted by
+Wiley-Blackwell); students should use their own or a library copy.
 
 ## Interactive figures
 
@@ -66,3 +64,11 @@ Available widgets: `mean-median`, `sd-steps`, `sampling`, `dist-explorer`,
 `correlation`, `chisq-gof`, `contingency`, `test-chooser`.
 
 The course name shown in the text is set by `course` in `_variables.yml`.
+
+## License
+
+* **Code** (`js/`, `scripts/`, styles, Quarto configuration, GitHub workflow): [MIT License](LICENSE).
+* **Text and figures**: an adaptation of Dytham, C. (2011), *Choosing and Using Statistics: A Biologist's Guide* (3rd ed.), Wiley-Blackwell. Original material © 2026 Elizabeth Ferguson, all rights reserved; material derived from Dytham remains © Calvin Dytham / Wiley-Blackwell. Linking to the published site is welcome; please contact the author before reusing the text.
+* This repository does **not** include the Dytham book itself; chapters cite it by chapter and page.
+
+See [LICENSE](LICENSE) for details.

@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 1 · Week 3**  
-**Adapted from** Dytham (2011), Chapter 6 “Descriptive and presentational techniques” (displaying data), pp. 49–55 and 62–71. [Open Dytham at p. 49]({{< var dytham-pdf >}}#page=67){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 6 “Descriptive and presentational techniques” (displaying data), pp. 49–55 and 62–71.
 :::
 
 ::: {.key-terms}

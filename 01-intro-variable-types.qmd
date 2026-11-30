@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 1 · Week 1**  
-**Adapted from** Dytham (2011), Chapter 1 “Eight steps to successful data analysis,” Chapter 2 “The basics,” and Chapter 5 “What is a variable?”, pp. 1–6 and 32–36. [Open Dytham at p. 1]({{< var dytham-pdf >}}#page=19){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 1 “Eight steps to successful data analysis,” Chapter 2 “The basics,” and Chapter 5 “What is a variable?”, pp. 1–6 and 32–36.
 :::
 
 ::: {.key-terms}

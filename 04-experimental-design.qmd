@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 1 · Week 3**  
-**Adapted from** Dytham (2011), Chapter 2 “Experiments” and Chapter 4 “Experimental design,” pp. 4–5 and 28–31. [Open Dytham at p. 28]({{< var dytham-pdf >}}#page=46){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 2 “Experiments” and Chapter 4 “Experimental design,” pp. 4–5 and 28–31.
 :::
 
 ::: {.key-terms}

@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 1 · Week 2**  
-**Adapted from** Dytham (2011), Chapter 4 “Sampling,” and Chapter 5 “Types of measurement,” pp. 25–28 and 34–36. [Open Dytham at p. 25]({{< var dytham-pdf >}}#page=43){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 4 “Sampling,” and Chapter 5 “Types of measurement,” pp. 25–28 and 34–36.
 :::
 
 ::: {.key-terms}

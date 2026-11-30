@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Putting it together**
-**Adapted from** Dytham (2011), “Hints and tips” (pp. 285–288), Chapter 7 “Two-way ANOVA” and “Repeated-measures ANOVA” (pp. 123–175), Chapter 8 “Logistic regression,” “Polynomial regression,” “Multiple regression,” and “ANCOVA” (pp. 230–243), and Chapter 9 “Tests for data exploration” (pp. 244–263). The reporting guidance is new material. [Open Dytham at p. 230]({{< var dytham-pdf >}}#page=248){target="_blank"}
+**Adapted from** Dytham (2011), “Hints and tips” (pp. 285–288), Chapter 7 “Two-way ANOVA” and “Repeated-measures ANOVA” (pp. 123–175), Chapter 8 “Logistic regression,” “Polynomial regression,” “Multiple regression,” and “ANCOVA” (pp. 230–243), and Chapter 9 “Tests for data exploration” (pp. 244–263). The reporting guidance is new material.
 :::
 
 ::: {.key-terms}

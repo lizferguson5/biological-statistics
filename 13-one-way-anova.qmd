@@ -2,7 +2,7 @@
 
 ::: {.source-note}
 **Unit 3 · Week 10**  
-**Adapted from** Dytham (2011), Chapter 7 “One-way ANOVA,” “Post hoc testing,” and “Kruskal–Wallis test,” pp. 129–145. [Open Dytham at p. 129]({{< var dytham-pdf >}}#page=147){target="_blank"}
+**Adapted from** Dytham (2011), Chapter 7 “One-way ANOVA,” “Post hoc testing,” and “Kruskal–Wallis test,” pp. 129–145.
 :::
 
 ::: {.key-terms}
