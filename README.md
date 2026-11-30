@@ -1,74 +1,71 @@
-# Statistics for Biologists: a Companion Text for Biological Statistics Courses
+# Statistics for Biologists
 
-A Quarto book that adapts Dytham's *Choosing and Using Statistics* into a
-plain-language companion text for Biological Statistics courses, with new
-figures, interactive figures, biology examples, and statistical tables.
+**A plain-language companion text for Biological Statistics courses**
 
-Adapted from: Dytham, C. (2011). *Choosing and Using Statistics: A Biologist's
-Guide* (3rd ed.). Wiley-Blackwell. ISBN 978-1-4051-9839-4.
+Adapted by **Elizabeth Ferguson** · Based on Calvin Dytham, *Choosing and Using Statistics: A Biologist's Guide* (3rd ed., Wiley-Blackwell, 2011)
 
-## Structure
+### 📖 [Access Statistics for Biologists](https://lizferguson5.github.io/biological-statistics/)
 
-| File | Contents |
+*Statistics for Biologists* is a free, interactive online text for students taking an introductory statistics course built around biological examples and experimental design. It explains the core ideas of biological statistics in plain language, with clear figures, worked examples drawn from across biology, and interactive figures you can experiment with right in your browser.
+
+It is designed as a companion to course materials and to Dytham's *Choosing and Using Statistics: A Biologist's Guide*, which it adapts (see [Credit](#credit)).
+
+---
+
+## What's inside
+
+The text follows the arc of a typical one-semester Biological Statistics course:
+
+| Unit | Topics |
 |---|---|
-| `_quarto.yml` | Book settings, chapter order, theme |
-| `_variables.yml` | Course name and the link to the full Dytham text |
-| `index.qmd` | Welcome page |
-| `01-…` to `19-…` | Chapters, grouped by course unit and week (Units 1–4, then "Putting it together") |
-| `appendix-*.qmd` | Statistical tables (collapsible), symbols and notation, assumptions of the tests |
-| `apps.qmd` | Guide to the interactive course apps on GitHub Pages |
-| `js/interactives.js` | In-page interactive figures (plain JavaScript, no libraries) |
-| `glossary.qmd`, `references.qmd` | Glossary and chapter-to-Dytham page map |
-| `images/` | All figures (PNG) |
-| `scripts/make_figures.py` | Regenerates every figure (Python: numpy, scipy, matplotlib) |
-| `.github/workflows/publish.yml` | Builds and publishes the site on every push |
+| **1 · Descriptive statistics & the basics** | Types of biological data · descriptive statistics · measurement and sampling · experimental design · graphing data |
+| **2 · Hypothesis testing & t-tests** | Probability · probability distributions · sampling distributions and confidence intervals · hypothesis testing, effect size, and power · how statistical tests work (including degrees of freedom and reading statistical tables) · one- and two-sample t-tests |
+| **3 · Extending beyond t-tests** | Transformations and non-parametric tests · one-way ANOVA and post hoc tests · correlation · simple linear regression |
+| **4 · Categorical data analysis** | Chi-square goodness of fit · contingency tables |
+| **Putting it together** | Choosing a test · reporting results · methods beyond an introductory course |
+| **Appendices** | Statistical tables · symbols and notation · assumptions of the tests · glossary |
 
-## Publish on GitHub Pages
+Examples come from ecology, marine biology, genetics, microbiology, physiology, and medicine: sea star wasting disease, Mendel's peas, antibiotic resistance, penguin pairs, drug uptake, and many more.
 
-1. Create a new repository (for example `lizferguson5/biological-statistics`) and push this folder to `main`.
-2. In the repo go to **Settings > Pages** and set **Source** to **GitHub Actions**.
-3. The workflow renders the book and publishes it at
-   `https://lizferguson5.github.io/biological-statistics/`.
+## Features
 
-If you use a different repo name, update `repo-url` in `_quarto.yml`.
+* **Interactive figures**: sliders, buttons, and calculators embedded in the pages. Explore every major probability distribution, watch the central limit theorem happen, run simulated studies to see what "95% confidence" means, find out how sample size affects statistical power, follow a standard deviation step by step, see how a test statistic becomes a P-value, and more. They run in any modern browser with nothing to install.
+* **Build-your-own decision key**: a practice tool that walks students through choosing the right statistical test for biology scenarios, with feedback on each choice.
+* **Try-before-you-peek design**: worked solutions, the full decision key, and statistical tables are tucked into panels students can open when they're ready.
+* **Statistical tables** (z, t, χ², F, critical r, and Tukey's q), with guidance on reading each one.
+* **Links to companion apps** for deeper, guided practice on probability, confidence intervals, z/t/P-values, t-tests, transformations, randomization tests, ANOVA, and regression.
 
-## Edit locally
+## Credit
 
-Install [Quarto](https://quarto.org), then from this folder:
+This text is adapted from:
+
+> Dytham, C. (2011). *Choosing and Using Statistics: A Biologist's Guide* (3rd ed.). Wiley-Blackwell. ISBN 978-1-4051-9839-4.
+
+The original has been rewritten in plainer language, software-specific instructions have been removed, and new explanations, figures, interactive tools, examples, and chapters have been added. Each chapter cites the Dytham chapter and pages it draws on. All credit for the original material belongs to Calvin Dytham. This repository does not include or distribute the book itself.
+
+## How to cite
+
+> Ferguson, E. (Adapter). (2026). *Statistics for Biologists: A Companion Text for Biological Statistics Courses.* https://lizferguson5.github.io/biological-statistics/. Adapted from Dytham, C. (2011), *Choosing and Using Statistics: A Biologist's Guide* (3rd ed.), Wiley-Blackwell.
+
+## For instructors
+
+You're welcome to **link to the online text** from your own course. If you'd like to reuse or adapt the text itself, please get in touch first (see [License](#license)).
+
+Spotted an error or have a suggestion? Please [open an issue](https://github.com/lizferguson5/biological-statistics/issues).
+
+## Building the site locally
+
+The text is written in [Quarto](https://quarto.org). To preview it on your own computer, install Quarto and run, from this folder:
 
 ```bash
-quarto preview      # live preview in your browser
-quarto render       # build the site into docs/
+quarto preview
 ```
 
-To change a figure, edit `scripts/make_figures.py` and run
-`python scripts/make_figures.py`.
-
-## Citing Dytham
-
-Every chapter cites the Dytham chapter and page numbers it draws on, as plain text.
-The book itself is not included in this repository (it is copyrighted by
-Wiley-Blackwell); students should use their own or a library copy.
-
-## Interactive figures
-
-Each widget is placed in a chapter with:
-
-```markdown
-::: {.ix data-ix="ci-sim"}
-:::
-```
-
-Available widgets: `mean-median`, `sd-steps`, `sampling`, `dist-explorer`,
-`normal`, `clt`, `ci-sim`, `power`, `test-mechanics`, `two-sample`, `anova`,
-`correlation`, `chisq-gof`, `contingency`, `test-chooser`.
-
-The course name shown in the text is set by `course` in `_variables.yml`.
+The site is published to GitHub Pages automatically by the workflow in `.github/workflows/` whenever changes are pushed to `main`. Interactive figures live in `js/interactives.js`; static figures are generated by `scripts/make_figures.py`.
 
 ## License
 
-* **Code** (`js/`, `scripts/`, styles, Quarto configuration, GitHub workflow): [MIT License](LICENSE).
-* **Text and figures**: an adaptation of Dytham, C. (2011), *Choosing and Using Statistics: A Biologist's Guide* (3rd ed.), Wiley-Blackwell. Original material © 2026 Elizabeth Ferguson, all rights reserved; material derived from Dytham remains © Calvin Dytham / Wiley-Blackwell. Linking to the published site is welcome; please contact the author before reusing the text.
-* This repository does **not** include the Dytham book itself; chapters cite it by chapter and page.
+* **Code** (interactive figures, figure scripts, styles, site configuration, and workflow) is released under the [MIT License](LICENSE).
+* **Text and figures**: adaptation © 2026 Elizabeth Ferguson, all rights reserved. Material adapted from Dytham (2011) remains © Calvin Dytham / Wiley-Blackwell.
 
-See [LICENSE](LICENSE) for details.
+See [LICENSE](LICENSE) for full details.

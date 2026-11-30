@@ -7,8 +7,8 @@ project:
 book:
   title: "Statistics for Biologists"
   subtitle: "A Companion Text for Biological Statistics Courses"
-  author: "Liz Ferguson"
-  description: "A plain-language companion text for Biological Statistics courses, adapted from Dytham (2011), Choosing and Using Statistics: A Biologist's Guide (3rd ed.)."
+  author: "Elizabeth Ferguson"
+  description: "Based on Calvin Dytham, Choosing and Using Statistics: A Biologist's Guide (3rd ed., Wiley-Blackwell, 2011)."
   date: last-modified
   date-format: "MMMM YYYY"
   repo-url: https://github.com/lizferguson5/biological-statistics
@@ -16,7 +16,7 @@ book:
   search: true
   page-navigation: true
   page-footer:
-    center: "Text © 2026 Elizabeth Ferguson, adapted from Dytham (2011) © Wiley-Blackwell · Code: [MIT License](https://github.com/lizferguson5/biological-statistics/blob/main/LICENSE)"
+    center: "Adapted by Elizabeth Ferguson from Dytham (2011), © Wiley-Blackwell · Adaptation © 2026 Elizabeth Ferguson · Code: [MIT License](https://github.com/lizferguson5/biological-statistics/blob/main/LICENSE)"
   chapters:
     - index.qmd
     - part: "Unit 1 · Descriptive statistics & the basics"
@@ -55,6 +55,10 @@ book:
     - appendix-symbols.qmd
     - appendix-assumptions.qmd
     - glossary.qmd
+
+language:
+  title-block-author-single: "Adapted by"
+  title-block-author-plural: "Adapted by"
 
 format:
   html:
