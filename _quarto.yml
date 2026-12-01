@@ -73,3 +73,4 @@ format:
     include-after-body:
       text: |
         <script src="js/interactives.js"></script>
+        <script src="js/theme-switch.js"></script>

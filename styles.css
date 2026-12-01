@@ -150,3 +150,29 @@ body.quarto-dark .ix a { color: #1b64be; }
 body.quarto-dark .ix select, body.quarto-dark .ix input { background: #ffffff; color: #191919; }
 body.quarto-dark .ix input.ix-locked { background: #e9ecef; }
 body.quarto-dark .ix .ix-btn { background: #ffffff; color: #1b64be; }
+
+/* ---------- Light / dark switch (below the search box) ---------- */
+.scheme-switch {
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+  margin: .7rem 0 .4rem; padding: .45rem .6rem;
+  border: 1px solid rgba(10, 95, 95, 0.25); border-radius: 999px;
+  background: rgba(10, 95, 95, 0.05); user-select: none;
+}
+.scheme-label { font-size: .92rem; font-weight: 600; cursor: pointer; color: #0a4747; opacity: 1; transition: opacity .2s; }
+.scheme-switch.is-dark .scheme-light, .scheme-switch:not(.is-dark) .scheme-dark { opacity: .45; }
+.scheme-track {
+  position: relative; width: 52px; height: 28px; border-radius: 999px; border: 0; padding: 0; cursor: pointer;
+  background: #b9d6d3; transition: background .2s; flex: none;
+}
+.scheme-knob {
+  position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+  background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: left .2s;
+}
+.scheme-switch.is-dark .scheme-track { background: #5fc4bb; }
+.scheme-switch.is-dark .scheme-knob { left: 27px; background: #10191b; }
+.scheme-track:focus-visible { outline: 3px solid #257de0; outline-offset: 2px; }
+body.quarto-dark .scheme-switch { border-color: rgba(143, 214, 207, 0.35); background: rgba(143, 214, 207, 0.08); }
+body.quarto-dark .scheme-label { color: #cfeeea; }
+/* hide Quarto's small icon toggle in the sidebar header (the new switch replaces it) */
+#quarto-sidebar .sidebar-tools-main .quarto-color-scheme-toggle,
+#quarto-sidebar .sidebar-title .quarto-color-scheme-toggle { display: none !important; }
