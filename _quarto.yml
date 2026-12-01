@@ -57,7 +57,10 @@ format:
   html:
     theme:
       light: [cosmo, styles.scss]
+      dark: [cosmo, styles-dark.scss]
     css: styles.css
+    grid:
+      sidebar-width: 330px
     toc: true
     toc-depth: 3
     number-sections: true
