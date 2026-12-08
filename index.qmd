@@ -1,6 +1,6 @@
 # Welcome {.unnumbered}
 
-::: {.callout-important appearance="simple" icon="false"}
+::: {.callout-important .credit-callout appearance="simple" icon="false"}
 ## Credit: this text is adapted from Dytham
 
 The structure, many of the examples, and the core advice in this text are adapted from:

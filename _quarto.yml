@@ -5,6 +5,7 @@ project:
     - js/
 
 book:
+  favicon: images/favicon.png
   title: "Statistics for Biologists"
   subtitle: "A Companion Text for Biological Statistics Courses"
   description: "Based on Calvin Dytham, Choosing and Using Statistics: A Biologist's Guide (3rd ed., Wiley-Blackwell, 2011)."

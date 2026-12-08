@@ -176,3 +176,12 @@ body.quarto-dark .scheme-label { color: #cfeeea; }
 /* hide Quarto's small icon toggle in the sidebar header (the new switch replaces it) */
 #quarto-sidebar .sidebar-tools-main .quarto-color-scheme-toggle,
 #quarto-sidebar .sidebar-title .quarto-color-scheme-toggle { display: none !important; }
+
+/* Credit callout on the welcome page: orange accent instead of warning red */
+.callout.credit-callout {
+  border-left-color: #e07b24 !important;
+}
+.callout.credit-callout .callout-title-container,
+.callout.credit-callout .callout-header {
+  color: inherit;
+}
